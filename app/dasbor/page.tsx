@@ -78,7 +78,7 @@ export default function DasborPage({
                   title="Rapikan taman + pangkas pohon"
                   party="Vila Dago Asri"
                   date="12 Jul 2026"
-                  wage="Rp\u00a0110.000"
+                  wage="Rp 110.000"
                   status="ongoing"
                 />
               </Link>

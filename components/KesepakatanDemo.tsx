@@ -43,7 +43,7 @@ export default function KesepakatanDemo({ mulaiSelesai }: { mulaiSelesai: boolea
           </div>
           <div className="flex items-center justify-between gap-4 border-t border-dashed border-ink/20 pt-3">
             <dt className="text-ink/60">Upah disepakati</dt>
-            <dd className="font-mono text-xl font-bold text-upah-gold">Rp\u00a0110.000/hari</dd>
+            <dd className="font-mono text-xl font-bold text-upah-gold">Rp 110.000/hari</dd>
           </div>
         </dl>
       </div>
