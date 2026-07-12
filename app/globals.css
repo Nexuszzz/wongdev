@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Design tokens \"Buku Kerja\" — 6 warna, masing-masing punya alasan */
+  --paper: #fafaf8; /* putih kertas HVS, bukan krem hangat */
+  --ink: #1c2b3a; /* biru-hitam tinta pena */
+  --stamp-blue: #1b3f73; /* biru tinta stempel — CTA, link, focus */
+  --stamp-red: #a6342a; /* cap resmi — HANYA status sah/terverifikasi */
+  --upah-gold: #a9781f; /* nominal upah, teks 18px+ */
+  --alert: #b54708; /* error form & peringatan upah */
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Focus state keyboard jelas di semua elemen interaktif */
+:focus-visible {
+  outline: 2px solid var(--stamp-blue);
+  outline-offset: 2px;
+}
+
+/* Tepi kiri bergerigi — seperti sobekan kwitansi/struk */
+.serrated-left {
+  -webkit-mask:
+    radial-gradient(circle 6px at 0 50%, transparent 97%, #000 100%) 0 0 / 14px 16px repeat-y,
+    linear-gradient(#000, #000) 14px 0 / calc(100% - 14px) 100% no-repeat;
+  mask:
+    radial-gradient(circle 6px at 0 50%, transparent 97%, #000 100%) 0 0 / 14px 16px repeat-y,
+    linear-gradient(#000, #000) 14px 0 / calc(100% - 14px) 100% no-repeat;
+}
+
+/* Tekstur tinta cap yang sedikit tidak sempurna (filter SVG di StampBadge) */
+.stamp {
+  filter: url(#stamp-noise);
+}
+
+/* Hormati prefers-reduced-motion sepenuhnya */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
