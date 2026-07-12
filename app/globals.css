@@ -38,6 +38,37 @@ body {
   filter: url(#stamp-noise);
 }
 
+/* Marquee kategori — satu strip berulang, loop mulus */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 32s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Sorotan garis bawah gaya stabilo tinta emas */
+.ink-underline {
+  background-image: linear-gradient(
+    transparent 60%,
+    rgba(169, 120, 31, 0.32) 60%,
+    rgba(169, 120, 31, 0.32) 90%,
+    transparent 90%
+  );
+}
+
+::selection {
+  background: var(--stamp-blue);
+  color: #fff;
+}
+
 /* Hormati prefers-reduced-motion sepenuhnya */
 @media (prefers-reduced-motion: reduce) {
   *,

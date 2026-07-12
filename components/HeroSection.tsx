@@ -2,10 +2,9 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import StampBadge from "./StampBadge";
+import PassbookStack from "./PassbookStack";
 
-// Satu-satunya sequence terorkestrasi: heading settle-in (fade + rise sederhana)
-// diikuti stamp-press pada mini-passbook. Semua motion lain tenang dan cepat.
+// Sequence terorkestrasi satu-satunya: heading settle-in -> stack masuk -> stempel.
 export default function HeroSection() {
   const reduce = useReducedMotion();
   const rise = reduce
@@ -13,52 +12,67 @@ export default function HeroSection() {
     : { initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 } };
 
   return (
-    <section className="mx-auto max-w-5xl px-4 py-16 md:py-24">
-      <motion.h1
-        {...rise}
-        transition={{ duration: 0.3, ease: "easeOut" }}
-        className="max-w-2xl font-display text-4xl font-bold leading-[1.1] md:text-5xl"
-      >
-        Kerja Anda nyata. Sekarang catatannya juga.
-      </motion.h1>
-      <motion.p
-        {...rise}
-        transition={{ duration: 0.3, delay: 0.15, ease: "easeOut" }}
-        className="mt-4 max-w-xl text-lg text-ink/70"
-      >
-        JAGA mencatat setiap pekerjaan informal — upah, durasi, dan penilaian — sebagai
-        buku kerja yang sah dan permanen. Tanpa CV, tanpa kontrak formal, jejak kerja Anda
-        tetap terbukti.
-      </motion.p>
-      <motion.div
-        {...rise}
-        transition={{ duration: 0.3, delay: 0.25, ease: "easeOut" }}
-        className="mt-8 flex flex-wrap gap-3"
-      >
-        <Link
-          href="/daftar"
-          className="rounded-md bg-stamp-blue px-5 py-3 font-medium text-white transition-transform duration-150 hover:-translate-y-0.5"
+    <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 md:grid-cols-2 md:py-24">
+      <div>
+        <motion.p
+          {...rise}
+          transition={{ duration: 0.3, ease: "easeOut" }}
+          className="font-mono text-sm tracking-widest text-stamp-blue"
         >
-          Mulai Catat Kerja Anda
-        </Link>
-        <Link
-          href="/lowongan"
-          className="rounded-md border border-ink/25 px-5 py-3 font-medium transition-transform duration-150 hover:-translate-y-0.5"
+          BUKU KERJA DIGITAL PEKERJA INFORMAL
+        </motion.p>
+        <motion.h1
+          {...rise}
+          transition={{ duration: 0.3, delay: 0.1, ease: "easeOut" }}
+          className="mt-4 font-display text-4xl font-bold leading-[1.08] md:text-6xl"
         >
-          Lihat Lowongan
-        </Link>
-      </motion.div>
-
-      {/* Mini-passbook preview — momen stamp-press */}
-      <div className="serrated-left relative mt-14 flex max-w-xl flex-wrap items-center gap-x-4 gap-y-2 rounded-r-lg border border-ink/15 bg-white py-4 pl-8 pr-4">
-        <div className="min-w-0 flex-1">
-          <p className="font-mono text-xs text-ink/60">JAG-2026-K7M2QD · 12 Jul 2026</p>
-          <p className="font-display font-semibold">Perbaikan atap — 2 hari</p>
-          <p className="text-sm text-ink/70">Ibu Sari, Kec. Coblong</p>
-        </div>
-        <p className="whitespace-nowrap font-mono text-lg font-bold text-upah-gold">Rp 300.000</p>
-        <StampBadge label="SELESAI · SAH" delay={reduce ? 0 : 0.9} />
+          Kerja Anda nyata. <span className="ink-underline">Sekarang catatannya juga.</span>
+        </motion.h1>
+        <motion.p
+          {...rise}
+          transition={{ duration: 0.3, delay: 0.2, ease: "easeOut" }}
+          className="mt-5 max-w-xl text-lg text-ink/70"
+        >
+          Tanpa CV, tanpa kontrak formal — setiap pekerjaan selesai tercatat permanen: upah,
+          durasi, dan penilaian. Bukti kerja yang sah, milik Anda selamanya.
+        </motion.p>
+        <motion.div
+          {...rise}
+          transition={{ duration: 0.3, delay: 0.3, ease: "easeOut" }}
+          className="mt-8 flex flex-wrap gap-3"
+        >
+          <Link
+            href="/daftar"
+            className="rounded-md bg-stamp-blue px-6 py-3 font-medium text-white transition-transform duration-150 hover:-translate-y-0.5"
+          >
+            Mulai Catat Kerja Anda
+          </Link>
+          <Link
+            href="/lowongan"
+            className="rounded-md border border-ink/25 px-6 py-3 font-medium transition-transform duration-150 hover:-translate-y-0.5"
+          >
+            Lihat Lowongan
+          </Link>
+        </motion.div>
+        <motion.dl
+          {...rise}
+          transition={{ duration: 0.3, delay: 0.4, ease: "easeOut" }}
+          className="mt-10 grid grid-cols-3 gap-4 border-t border-dashed border-ink/20 pt-6"
+        >
+          {[
+            ["12.400+", "pekerjaan tercatat"],
+            ["Rp 2,1 M", "upah tersepakati"],
+            ["4,9/5", "rata-rata penilaian"],
+          ].map(([nilai, label]) => (
+            <div key={label}>
+              <dt className="font-mono text-xl font-bold text-upah-gold md:text-2xl">{nilai}</dt>
+              <dd className="mt-1 text-xs text-ink/60 md:text-sm">{label}</dd>
+            </div>
+          ))}
+        </motion.dl>
       </div>
+
+      <PassbookStack />
     </section>
   );
 }

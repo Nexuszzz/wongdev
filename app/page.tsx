@@ -1,6 +1,10 @@
+import Link from "next/link";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
+import Marquee from "@/components/Marquee";
+import Reveal from "@/components/Reveal";
 import { Card } from "@/components/ui";
+import { TESTIMONI } from "@/lib/demo";
 
 export default function LandingPage() {
   return (
@@ -8,40 +12,160 @@ export default function LandingPage() {
       <Header />
       <main>
         <HeroSection />
+        <Marquee />
 
-        <section className="mx-auto max-w-5xl px-4 pb-20">
-          <h2 className="font-display text-3xl font-semibold">Cara kerjanya</h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
-            <Card>
-              <p className="font-mono text-sm text-stamp-blue">01</p>
-              <h3 className="mt-1 font-display text-xl font-semibold">Sepakati kerja</h3>
-              <p className="mt-2 text-sm text-ink/70">
-                Pemberi kerja memasang lowongan dengan upah yang lolos Kalkulator Upah Wajar.
-                Pekerja melamar, kedua pihak menyepakati upah dan durasi.
+        {/* Cara kerja */}
+        <section id="cara-kerja" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20">
+          <Reveal>
+            <p className="font-mono text-sm tracking-widest text-stamp-blue">CARA KERJA</p>
+            <h2 className="mt-2 max-w-lg font-display text-3xl font-semibold md:text-4xl">
+              Tiga langkah menuju jejak kerja yang sah
+            </h2>
+          </Reveal>
+          <Reveal className="mt-8 grid gap-4 md:grid-cols-3" delay={0.1}>
+            {[
+              ["01", "Sepakati kerja", "Pemberi kerja memasang lowongan yang lolos Kalkulator Upah Wajar. Pekerja melamar, kedua pihak menyepakati upah dan durasi."],
+              ["02", "Kesepakatan tercatat", "Setiap kesepakatan mendapat kode unik JAG-2026-XXXXXX yang tersimpan permanen — bukti kerja yang tidak bisa hilang."],
+              ["03", "Distempel selesai", "Pekerjaan selesai distempel sah di buku kerja, lengkap dengan penilaian dua arah. Jejak kerja Anda tumbuh setiap hari."],
+            ].map(([no, judul, isi]) => (
+              <Card key={no} className="transition-transform duration-150 hover:-translate-y-0.5">
+                <p className="font-mono text-sm text-stamp-blue">{no}</p>
+                <h3 className="mt-1 font-display text-xl font-semibold">{judul}</h3>
+                <p className="mt-2 text-sm text-ink/70">{isi}</p>
+              </Card>
+            ))}
+          </Reveal>
+        </section>
+
+        {/* Dua audiens — split ala job board */}
+        <section id="pemberi-kerja" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-20">
+          <Reveal className="grid gap-4 md:grid-cols-2">
+            <div className="rounded-lg bg-ink p-8 text-paper md:p-10">
+              <p className="font-mono text-sm tracking-widest text-upah-gold">UNTUK PEKERJA</p>
+              <h3 className="mt-3 font-display text-2xl font-semibold md:text-3xl">
+                CV Anda adalah kerja Anda
+              </h3>
+              <ul className="mt-5 space-y-3 text-sm text-paper/85">
+                <li>— Buku kerja permanen, entri baru setiap pekerjaan selesai</li>
+                <li>— Upah dijaga Kalkulator Upah Wajar, tidak ada tawaran di bawah standar</li>
+                <li>— Penilaian dua arah membangun reputasi yang bisa dibuktikan</li>
+              </ul>
+              <Link
+                href="/daftar"
+                className="mt-7 inline-block rounded-md bg-paper px-5 py-2.5 text-sm font-medium text-ink transition-transform duration-150 hover:-translate-y-0.5"
+              >
+                Daftar sebagai Pekerja
+              </Link>
+            </div>
+            <div className="rounded-lg border border-ink/15 bg-white p-8 md:p-10">
+              <p className="font-mono text-sm tracking-widest text-stamp-blue">UNTUK PEMBERI KERJA</p>
+              <h3 className="mt-3 font-display text-2xl font-semibold md:text-3xl">
+                Rekrut dengan bukti, bukan tebakan
+              </h3>
+              <ul className="mt-5 space-y-3 text-sm text-ink/70">
+                <li>— Lihat riwayat kerja dan penilaian sebelum menyepakati</li>
+                <li>— Kesepakatan berkode — upah dan lingkup kerja jelas sejak awal</li>
+                <li>— Pasang lowongan dalam hitungan menit, tanpa perantara</li>
+              </ul>
+              <Link
+                href="/daftar"
+                className="mt-7 inline-block rounded-md bg-stamp-blue px-5 py-2.5 text-sm font-medium text-white transition-transform duration-150 hover:-translate-y-0.5"
+              >
+                Pasang Lowongan
+              </Link>
+            </div>
+          </Reveal>
+        </section>
+
+        {/* Testimoni */}
+        <section className="border-y border-ink/10 bg-white">
+          <div className="mx-auto max-w-6xl px-4 py-20">
+            <Reveal>
+              <p className="font-mono text-sm tracking-widest text-stamp-blue">SUARA PENGGUNA</p>
+              <h2 className="mt-2 font-display text-3xl font-semibold md:text-4xl">
+                Dipercaya dua sisi
+              </h2>
+            </Reveal>
+            <Reveal className="mt-8 grid gap-4 md:grid-cols-3" delay={0.1}>
+              {TESTIMONI.map((t) => (
+                <figure
+                  key={t.name}
+                  className="flex flex-col justify-between rounded-lg border border-ink/15 bg-paper p-6 transition-transform duration-150 hover:-translate-y-0.5"
+                >
+                  <blockquote className="text-sm leading-relaxed">“{t.quote}”</blockquote>
+                  <figcaption className="mt-5 border-t border-dashed border-ink/20 pt-4">
+                    <p className="font-mono text-upah-gold" aria-label="nilai 5 dari 5">
+                      ★★★★★
+                    </p>
+                    <p className="mt-1 font-display font-semibold">{t.name}</p>
+                    <p className="text-xs text-ink/60">{t.role}</p>
+                  </figcaption>
+                </figure>
+              ))}
+            </Reveal>
+          </div>
+        </section>
+
+        {/* CTA akhir */}
+        <section className="bg-ink">
+          <div className="mx-auto max-w-6xl px-4 py-20 text-center">
+            <Reveal>
+              <span className="inline-block -rotate-6 border-[3px] border-double border-stamp-red px-3 py-1 font-display text-xs font-bold tracking-widest text-stamp-red">
+                TERCATAT · SAH
+              </span>
+              <h2 className="mx-auto mt-5 max-w-2xl font-display text-3xl font-bold text-paper md:text-5xl">
+                Mulai catat kerja Anda hari ini.
+              </h2>
+              <p className="mx-auto mt-4 max-w-xl text-paper/70">
+                Gratis untuk pekerja. Entri pertama buku kerja Anda hanya satu kesepakatan lagi.
               </p>
-            </Card>
-            <Card>
-              <p className="font-mono text-sm text-stamp-blue">02</p>
-              <h3 className="mt-1 font-display text-xl font-semibold">Kesepakatan tercatat</h3>
-              <p className="mt-2 text-sm text-ink/70">
-                Setiap kesepakatan mendapat kode unik (JAG-2026-XXXXXX) yang tersimpan permanen —
-                bukti kerja yang tidak bisa hilang.
-              </p>
-            </Card>
-            <Card>
-              <p className="font-mono text-sm text-stamp-blue">03</p>
-              <h3 className="mt-1 font-display text-xl font-semibold">Distempel selesai</h3>
-              <p className="mt-2 text-sm text-ink/70">
-                Pekerjaan selesai distempel sah di buku kerja, lengkap dengan penilaian dua arah.
-                Jejak kerja Anda tumbuh setiap hari.
-              </p>
-            </Card>
+              <Link
+                href="/daftar"
+                className="mt-8 inline-block rounded-md bg-paper px-8 py-3 font-medium text-ink transition-transform duration-150 hover:-translate-y-0.5"
+              >
+                Buat Akun Gratis
+              </Link>
+            </Reveal>
           </div>
         </section>
       </main>
+
       <footer className="border-t border-ink/10">
-        <div className="mx-auto max-w-5xl px-4 py-6 text-sm text-ink/60">
-          JAGA — catatan kerja yang sah untuk pekerja informal Indonesia.
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 md:grid-cols-4">
+          <div>
+            <p className="font-display text-lg font-bold text-stamp-blue">JAGA</p>
+            <p className="mt-2 text-sm text-ink/60">
+              Catatan kerja yang sah untuk pekerja informal Indonesia.
+            </p>
+          </div>
+          <div>
+            <p className="font-mono text-xs tracking-widest text-ink/50">PRODUK</p>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li><Link href="/lowongan" className="hover:underline">Cari Pekerjaan</Link></li>
+              <li><Link href="/daftar" className="hover:underline">Pasang Lowongan</Link></li>
+              <li><Link href="/#cara-kerja" className="hover:underline">Cara Kerja</Link></li>
+            </ul>
+          </div>
+          <div>
+            <p className="font-mono text-xs tracking-widest text-ink/50">UNTUK ANDA</p>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li><Link href="/daftar" className="hover:underline">Daftar Pekerja</Link></li>
+              <li><Link href="/#pemberi-kerja" className="hover:underline">Untuk Pemberi Kerja</Link></li>
+              <li><Link href="/masuk" className="hover:underline">Masuk</Link></li>
+            </ul>
+          </div>
+          <div>
+            <p className="font-mono text-xs tracking-widest text-ink/50">KONTAK</p>
+            <ul className="mt-3 space-y-2 text-sm text-ink/70">
+              <li>halo@jaga.id</li>
+              <li>Bandung, Indonesia</li>
+            </ul>
+          </div>
+        </div>
+        <div className="border-t border-ink/10">
+          <p className="mx-auto max-w-6xl px-4 py-4 font-mono text-xs text-ink/50">
+            © 2026 JAGA — setiap kerja layak tercatat.
+          </p>
         </div>
       </footer>
     </>
