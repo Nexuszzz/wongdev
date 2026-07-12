@@ -1,22 +1,10 @@
-import { redirect } from "next/navigation";
 import Header from "@/components/Header";
-import { terbitkanLowongan } from "@/app/actions";
-import { Button, Card, Field, Input, Note, Select, Textarea } from "@/components/ui";
+import { terbitkanDemo } from "@/app/demo-actions";
+import { Button, Card, Field, Input, Select, Textarea } from "@/components/ui";
 import { rupiah } from "@/lib/format";
 import { KATEGORI } from "@/lib/wage";
-import { createClient } from "@/lib/supabase/server";
 
-export default async function LowonganBaruPage({
-  searchParams,
-}: {
-  searchParams: { error?: string };
-}) {
-  const supabase = createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/masuk");
-
+export default function LowonganBaruPage() {
   return (
     <>
       <Header />
@@ -27,8 +15,7 @@ export default async function LowonganBaruPage({
         </p>
 
         <Card className="mt-6">
-          <Note message={searchParams.error} />
-          <form action={terbitkanLowongan} className="space-y-4">
+          <form action={terbitkanDemo} className="space-y-4">
             <Field label="Judul pekerjaan">
               <Input name="title" placeholder="Contoh: Bersih-bersih rumah 2 lantai" required />
             </Field>

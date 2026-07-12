@@ -75,10 +75,10 @@ export default function LowonganPage({
                   {rupiah(j.wage)}/hari
                 </p>
                 <Link
-                  href="/daftar"
+                  href={`/lowongan/${j.id}`}
                   className="rounded-md bg-stamp-blue px-4 py-2 text-sm font-medium text-white transition-transform duration-150 hover:-translate-y-0.5"
                 >
-                  Lamar
+                  Lihat &amp; Lamar
                 </Link>
               </div>
             </Card>

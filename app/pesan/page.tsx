@@ -1,54 +1,28 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import Header from "@/components/Header";
-import { Card, Note } from "@/components/ui";
-import { createClient } from "@/lib/supabase/server";
+import { Card } from "@/components/ui";
+import { DEMO_CHATS } from "@/lib/demo";
 
-export default async function PesanPage({
-  searchParams,
-}: {
-  searchParams: { error?: string };
-}) {
-  const supabase = createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/masuk");
-
-  const { data: convs } = await supabase
-    .from("conversations")
-    .select(
-      "id, employer:profiles!conversations_employer_id_fkey(id, full_name), worker:profiles!conversations_worker_id_fkey(id, full_name), job:jobs(title)"
-    )
-    .or(`employer_id.eq.${user.id},worker_id.eq.${user.id}`);
-
+export default function PesanPage() {
   return (
     <>
       <Header />
       <main className="mx-auto max-w-2xl px-4 py-8">
         <h1 className="font-display text-2xl font-bold">Pesan</h1>
-        <Note message={searchParams.error} />
         <div className="mt-4 space-y-3">
-          {(convs ?? []).map((c: any) => {
-            const other = c.employer?.id === user.id ? c.worker : c.employer;
-            return (
-              <Link key={c.id} href={`/pesan/${c.id}`} className="block">
-                <Card className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="font-display font-semibold">{other?.full_name ?? "Pengguna"}</p>
-                  {c.job?.title && <p className="text-sm text-ink/60">{c.job.title}</p>}
-                </Card>
-              </Link>
-            );
-          })}
-          {!convs?.length && (
-            <Card>
-              Belum ada percakapan. Buka sebuah{" "}
-              <Link href="/lowongan" className="text-stamp-blue underline">
-                lowongan
-              </Link>{" "}
-              lalu pilih “Tanya Dulu” untuk memulai.
-            </Card>
-          )}
+          {DEMO_CHATS.map((c) => (
+            <Link key={c.id} href={`/pesan/${c.id}`} className="block">
+              <Card className="flex flex-wrap items-center justify-between gap-3 transition-transform duration-150 hover:-translate-y-0.5">
+                <div>
+                  <p className="font-display font-semibold">{c.nama}</p>
+                  <p className="mt-0.5 text-sm text-ink/60">
+                    {c.pesan[c.pesan.length - 1].isi}
+                  </p>
+                </div>
+                <p className="font-mono text-xs text-ink/50">{c.terkait}</p>
+              </Card>
+            </Link>
+          ))}
         </div>
       </main>
     </>

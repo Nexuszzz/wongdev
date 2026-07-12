@@ -24,6 +24,33 @@ export const DEMO_ENTRIES = [
   { code: "JAG-2026-M9QT4B", title: "Angkut pindahan gudang", party: "Toko Berkah Jaya", date: "03 Jul 2026", wage: "Rp\u00a0260.000" },
 ];
 
+export const DEMO_LAMARAN = [
+  { id: "a1", jobId: "2", title: "Servis motor matic + ganti oli", employer: "Bengkel Pak Dedi", status: "Menunggu jawaban" },
+  { id: "a2", jobId: "5", title: "Antar paket area kota, 30 titik", employer: "Toko Berkah Jaya", status: "Dihubungi" },
+];
+
+export const DEMO_CHATS = [
+  {
+    id: "c1",
+    nama: "Ibu Sari",
+    terkait: "Bersih-bersih rumah 2 lantai",
+    pesan: [
+      { dari: "mereka", isi: "Halo, bisa mulai hari Sabtu pagi?" },
+      { dari: "saya", isi: "Bisa, Bu. Saya datang jam 8 ya." },
+      { dari: "mereka", isi: "Siap. Alamat sudah saya kirim di detail lowongan." },
+    ],
+  },
+  {
+    id: "c2",
+    nama: "Bengkel Pak Dedi",
+    terkait: "Servis motor matic + ganti oli",
+    pesan: [
+      { dari: "mereka", isi: "Pengalaman servis matic berapa lama, Kang?" },
+      { dari: "saya", isi: "6 tahun, Pak. Riwayat saya bisa dilihat di buku kerja." },
+    ],
+  },
+];
+
 export const TESTIMONI = [
   { quote: "Dulu susah buktikan saya sudah 8 tahun jadi ART. Sekarang tinggal tunjukkan buku kerja — langsung dipercaya.", name: "Yanti", role: "Asisten Rumah Tangga, 34 entri tercatat" },
   { quote: "Cari montir panggilan itu untung-untungan. Di JAGA saya lihat riwayat dan penilaiannya dulu, baru sepakat.", name: "Pak Hendra", role: "Pemilik bengkel, pemberi kerja" },

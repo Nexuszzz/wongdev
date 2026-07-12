@@ -1,9 +1,9 @@
 import Link from "next/link";
 import Header from "@/components/Header";
-import { signUp } from "@/app/actions";
-import { Button, Card, Field, Input, Note } from "@/components/ui";
+import { daftarDemo } from "@/app/demo-actions";
+import { Button, Card, Field, Input } from "@/components/ui";
 
-export default function DaftarPage({ searchParams }: { searchParams: { error?: string } }) {
+export default function DaftarPage() {
   return (
     <>
       <Header />
@@ -11,8 +11,7 @@ export default function DaftarPage({ searchParams }: { searchParams: { error?: s
         <h1 className="font-display text-3xl font-bold">Buat Akun JAGA</h1>
         <p className="mt-2 text-ink/70">Mulai catat kerja Anda sebagai jejak yang sah.</p>
         <Card className="mt-6">
-          <Note message={searchParams.error} />
-          <form action={signUp} className="space-y-4">
+          <form action={daftarDemo} className="space-y-4">
             <Field label="Nama lengkap">
               <Input name="full_name" autoComplete="name" required />
             </Field>
