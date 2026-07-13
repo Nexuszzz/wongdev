@@ -34,6 +34,7 @@ const D = {
   plus: "M12 5v14M5 12h14",
   tanya: "M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3m.1 4h.01M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z",
   keluar: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4m7 14 5-5-5-5m5 5H9",
+  orang: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm13 10v-2a4 4 0 0 0-3-3.87M15 3.13a4 4 0 0 1 0 7.75",
 };
 
 const NAV: Record<string, { href: string; label: string; d: string }[]> = {
@@ -46,6 +47,7 @@ const NAV: Record<string, { href: string; label: string; d: string }[]> = {
   ],
   pemberi: [
     { href: "/pemberi", label: "Beranda", d: D.rumah },
+    { href: "/pemberi/cari", label: "Cari Pekerja", d: D.orang },
     { href: "/lowongan/baru", label: "Pasang Lowongan", d: D.plus },
     { href: "/pesan?peran=pemberi", label: "Pesan", d: D.chat },
   ],
