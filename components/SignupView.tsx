@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { daftarDemo } from "@/app/demo-actions";
-import { EyeToggle } from "./LoginView";
+import { EyeToggle, GoogleIcon } from "./LoginView";
 import { Button, Input } from "./ui";
 
 const MANFAAT = [
@@ -118,7 +118,26 @@ export default function SignupView() {
               Satu menit mendaftar, jejak kerja tercatat selamanya.
             </motion.p>
 
-            <motion.form {...item(2)} action={daftarDemo} className="mt-7 space-y-4">
+            <motion.div {...item(2)} className="mt-7">
+              <form action={daftarDemo}>
+                <input type="hidden" name="role" value={role} />
+                <button
+                  type="submit"
+                  className="flex w-full items-center justify-center gap-3 rounded-md border border-ink/20 bg-white px-4 py-2.5 text-sm font-medium transition-all duration-150 hover:-translate-y-0.5 hover:border-ink/40 active:translate-y-0 active:scale-[0.98]"
+                >
+                  <GoogleIcon />
+                  Lanjutkan dengan Google
+                </button>
+              </form>
+            </motion.div>
+
+            <motion.div {...item(3)} className="my-6 flex items-center gap-3">
+              <span className="h-px flex-1 bg-ink/10" />
+              <span className="font-mono text-xs text-ink/40">ATAU</span>
+              <span className="h-px flex-1 bg-ink/10" />
+            </motion.div>
+
+            <motion.form {...item(4)} action={daftarDemo} className="space-y-4">
               <input type="hidden" name="role" value={role} />
 
               {/* Kartu pilihan peran */}
