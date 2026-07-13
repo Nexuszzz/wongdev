@@ -15,6 +15,7 @@ export default function Reveal({
 }) {
   const reduce = useReducedMotion();
   if (reduce) return <div className={className}>{children}</div>;
+  // className diteruskan ke wrapper agar utilitas layout (hidden, min-w, dst.) tetap bekerja
   return (
     <motion.div
       initial={{ opacity: 0, y: 8 }}

@@ -36,20 +36,20 @@ export default function PemberiPage({
         </Reveal>
         <Note message={searchParams.sukses} tone="success" />
 
-        {/* Statistik */}
-        <div className="mt-6 grid gap-4 sm:grid-cols-3">
+        {/* Statistik — selalu sebaris, padat di ponsel */}
+        <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-4">
           {[
             { to: 3, label: "lowongan aktif", suffix: "" },
             { to: 12, label: "pelamar total", suffix: "" },
             { to: 8, label: "kesepakatan selesai", suffix: "" },
           ].map((s, i) => (
             <Reveal key={s.label} delay={i * 0.08}>
-              <Card className="transition-transform duration-150 hover:-translate-y-0.5">
-                <p className="font-mono text-2xl font-bold text-upah-gold sm:text-3xl">
+              <div className="card-elev h-full p-3 text-center transition-transform duration-150 hover:-translate-y-0.5 sm:p-5 sm:text-left">
+                <p className="font-mono text-xl font-bold text-upah-gold sm:text-3xl">
                   <CountUp to={s.to} suffix={s.suffix} duration={1} />
                 </p>
-                <p className="mt-1 text-sm text-ink/60">{s.label}</p>
-              </Card>
+                <p className="mt-1 text-xs text-ink/60 sm:text-sm">{s.label}</p>
+              </div>
             </Reveal>
           ))}
         </div>

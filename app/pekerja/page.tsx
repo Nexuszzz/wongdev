@@ -22,13 +22,13 @@ export default function PekerjaPage() {
           </p>
         </Reveal>
 
-        {/* Lowongan pilihan */}
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        {/* Lowongan pilihan: geser horizontal di ponsel, grid di layar lebar */}
+        <div className="-mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0">
           {unggulan.map((j, i) => (
-            <Reveal key={j.id} delay={i * 0.1}>
+            <Reveal key={j.id} delay={i * 0.1} className="min-w-[280px] shrink-0 snap-start sm:min-w-0">
               <Link
                 href={`/lowongan/${j.id}`}
-                className="card-elev tint-featured relative block overflow-hidden p-5"
+                className="card-elev tint-featured relative block h-full overflow-hidden p-5"
               >
                 <span
                   aria-hidden="true"
@@ -96,8 +96,8 @@ export default function PekerjaPage() {
               </div>
             </Reveal>
 
-            {/* Buku kerja mini */}
-            <Reveal delay={0.2}>
+            {/* Buku kerja mini — di ponsel sudah ada di tab bar, sembunyikan agar halaman tidak memanjang */}
+            <Reveal delay={0.2} className="hidden lg:block">
               <div className="card-elev p-5">
                 <div className="flex items-center justify-between">
                   <h2 className="font-display font-semibold">Buku Kerja</h2>
@@ -125,8 +125,8 @@ export default function PekerjaPage() {
               </div>
             </Reveal>
 
-            {/* Lamaran mini */}
-            <Reveal delay={0.25}>
+            {/* Lamaran mini — sama, hanya layar lebar */}
+            <Reveal delay={0.25} className="hidden lg:block">
               <div className="card-elev p-5">
                 <div className="flex items-center justify-between">
                   <h2 className="font-display font-semibold">Lamaran Berjalan</h2>
