@@ -119,16 +119,14 @@ export default function SignupView() {
             </motion.p>
 
             <motion.div {...item(2)} className="mt-7">
-              <form action={daftarDemo}>
-                <input type="hidden" name="role" value={role} />
-                <button
-                  type="submit"
-                  className="flex w-full items-center justify-center gap-3 rounded-md border border-ink/20 bg-white px-4 py-2.5 text-sm font-medium transition-all duration-150 hover:-translate-y-0.5 hover:border-ink/40 active:translate-y-0 active:scale-[0.98]"
-                >
-                  <GoogleIcon />
-                  Lanjutkan dengan Google
-                </button>
-              </form>
+              {/* OAuth sungguhan: role yang dipilih ikut terkirim sebagai state */}
+              <a
+                href={`${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000"}/api/auth/google?role=${role}`}
+                className="flex w-full items-center justify-center gap-3 rounded-md border border-ink/20 bg-white px-4 py-2.5 text-sm font-medium transition-all duration-150 hover:-translate-y-0.5 hover:border-ink/40 active:translate-y-0 active:scale-[0.98]"
+              >
+                <GoogleIcon />
+                Lanjutkan dengan Google
+              </a>
             </motion.div>
 
             <motion.div {...item(3)} className="my-6 flex items-center gap-3">

@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import authRoutes from "./routes/auth.js";
+import googleRoutes from "./routes/google.js";
 import jobRoutes from "./routes/jobs.js";
 import applicationRoutes from "./routes/applications.js";
 import agreementRoutes from "./routes/agreements.js";
@@ -12,6 +13,7 @@ app.use(express.json());
 
 app.get("/api/health", (_req, res) => res.json({ ok: true, service: "jaga-server" }));
 
+app.use("/api/auth/google", googleRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/jobs", jobRoutes);
 app.use("/api/applications", applicationRoutes);

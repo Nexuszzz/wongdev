@@ -76,7 +76,9 @@ export function RoleSwitch({
   );
 }
 
-export default function LoginView() {
+const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
+
+export default function LoginView({ error }: { error?: string }) {
   const reduce = useReducedMotion();
   const [role, setRole] = useState("worker");
   const [show, setShow] = useState(false);
@@ -156,17 +158,21 @@ export default function LoginView() {
               Masuk untuk melanjutkan ke buku kerja Anda.
             </motion.p>
 
+            {error && (
+              <p role="alert" className="mt-4 rounded-md border border-alert/40 bg-orange-50 px-3 py-2 text-sm text-alert">
+                {error}
+              </p>
+            )}
+
             <motion.div {...item(2)} className="mt-7">
-              <form action={masukDemo}>
-                <input type="hidden" name="role" value={role} />
-                <button
-                  type="submit"
-                  className="flex w-full items-center justify-center gap-3 rounded-md border border-ink/20 bg-white px-4 py-2.5 text-sm font-medium transition-all duration-150 hover:-translate-y-0.5 hover:border-ink/40 active:translate-y-0 active:scale-[0.98]"
-                >
-                  <GoogleIcon />
-                  Lanjutkan dengan Google
-                </button>
-              </form>
+              {/* OAuth sungguhan: diarahkan ke consent Google via backend Express */}
+              <a
+                href={`${API}/api/auth/google?role=${role}`}
+                className="flex w-full items-center justify-center gap-3 rounded-md border border-ink/20 bg-white px-4 py-2.5 text-sm font-medium transition-all duration-150 hover:-translate-y-0.5 hover:border-ink/40 active:translate-y-0 active:scale-[0.98]"
+              >
+                <GoogleIcon />
+                Lanjutkan dengan Google
+              </a>
             </motion.div>
 
             <motion.div {...item(3)} className="my-6 flex items-center gap-3">

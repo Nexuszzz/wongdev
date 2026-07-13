@@ -51,6 +51,23 @@ Variabel frontend untuk integrasi: `API_URL` (default `http://localhost:4000`).
 - Setiap aturan RLS lama dipetakan ke pemeriksaan eksplisit di route: kepemilikan lowongan, keterlibatan pihak pada lamaran/kesepakatan/pesan, dan constraint unik di level database (satu lamaran per lowongan, satu penilaian per pihak).
 - Kalkulator Upah Wajar divalidasi ulang di server — lowongan di bawah standar ditolak dengan pesan perbaikan.
 
+## Masuk dengan Google (OAuth sungguhan)
+
+Tombol \"Lanjutkan dengan Google\" memakai Authorization Code Flow asli lewat backend Express.
+
+1. Buka [Google Cloud Console](https://console.cloud.google.com) → buat project → **APIs & Services → OAuth consent screen** (External, isi nama aplikasi).
+2. **Credentials → Create Credentials → OAuth client ID → Web application**:
+   - Authorized JavaScript origins: `http://localhost:3000`
+   - Authorized redirect URIs: `http://localhost:4000/api/auth/google/callback`
+3. Salin Client ID & Secret ke `server/.env`:
+   ```
+   GOOGLE_CLIENT_ID=xxxx.apps.googleusercontent.com
+   GOOGLE_CLIENT_SECRET=xxxx
+   ```
+4. Jalankan backend + frontend, klik tombol Google di `/masuk` atau `/daftar`.
+
+Alur: tombol → consent Google → callback Express menukar code jadi ID token → user dibuat/ditautkan di SQLite (kolom `google_sub`) → JWT JAGA diterbitkan → cookie sesi dipasang → diarahkan ke area sesuai peran.
+
 ## Catatan lingkup demo
 
 Autentikasi email/kata sandi adalah substitusi verifikasi nomor HP/WhatsApp (rencana produksi). Verifikasi KTP disimulasikan.

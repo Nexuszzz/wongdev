@@ -108,4 +108,11 @@ CREATE TABLE IF NOT EXISTS reports (
 );
 `);
 
+// Kolom untuk akun Google OAuth (aman dijalankan berulang)
+try {
+  db.exec("ALTER TABLE users ADD COLUMN google_sub TEXT");
+} catch {
+  /* kolom sudah ada */
+}
+
 export const uuid = () => randomUUID();
