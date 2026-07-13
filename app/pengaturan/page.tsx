@@ -4,9 +4,14 @@ import SettingsPanel from "@/components/SettingsPanel";
 
 export const metadata = { title: "Pengaturan — JAGA" };
 
-export default function PengaturanPage() {
+export default function PengaturanPage({
+  searchParams,
+}: {
+  searchParams: { peran?: string };
+}) {
+  const peran = searchParams.peran === "pemberi" ? "pemberi" : "pekerja";
   return (
-    <AppShell peran="pekerja">
+    <AppShell peran={peran}>
       <div className="mx-auto max-w-4xl px-4 py-10 lg:px-8">
         <Reveal>
           <p className="font-mono text-sm tracking-widest text-stamp-blue">PENGATURAN</p>

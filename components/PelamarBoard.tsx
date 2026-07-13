@@ -55,7 +55,7 @@ export default function PelamarBoard() {
                 <div className="flex flex-col items-end gap-2">
                   <StampBadge label="DISEPAKATI" />
                   <Link
-                    href="/kesepakatan/demo"
+                    href="/kesepakatan/demo?peran=pemberi"
                     className="font-mono text-xs text-stamp-blue hover:underline"
                   >
                     Lihat kesepakatan →

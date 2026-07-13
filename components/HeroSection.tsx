@@ -1,9 +1,43 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import CountUp from "./CountUp";
 import PassbookStack from "./PassbookStack";
+
+const AKTIVITAS = [
+  "Ujang baru menyelesaikan pekerjaan di Buahbatu \u2713",
+  "Ibu Sari menerbitkan lowongan ART baru di Coblong",
+  "Yanti menerima penilaian \u2605\u2605\u2605\u2605\u2605 dari pemberi kerja",
+  "Kesepakatan JAG-2026-P3XW8A distempel SAH",
+];
+
+function LiveTicker() {
+  const reduce = useReducedMotion();
+  const [idx, setIdx] = useState(0);
+  useEffect(() => {
+    if (reduce) return;
+    const t = setInterval(() => setIdx((i) => (i + 1) % AKTIVITAS.length), 3200);
+    return () => clearInterval(t);
+  }, [reduce]);
+  return (
+    <div className="mt-6 flex h-5 items-center gap-2 overflow-hidden font-mono text-xs text-ink/50">
+      <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-stamp-blue" aria-hidden="true" />
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={idx}
+          initial={reduce ? {} : { y: 12, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={reduce ? {} : { y: -12, opacity: 0 }}
+          transition={{ duration: 0.25, ease: "easeOut" }}
+        >
+          {AKTIVITAS[idx]}
+        </motion.span>
+      </AnimatePresence>
+    </div>
+  );
+}
 
 const KATA: { teks: string; sorot?: boolean }[] = [
   { teks: "Kerja" },
@@ -94,6 +128,9 @@ export default function HeroSection() {
             <dd className="mt-1 text-xs text-ink/60 md:text-sm">rata-rata penilaian</dd>
           </div>
         </motion.dl>
+        <motion.div {...rise} transition={{ duration: 0.3, delay: 0.85, ease: "easeOut" }}>
+          <LiveTicker />
+        </motion.div>
       </div>
 
       <PassbookStack />

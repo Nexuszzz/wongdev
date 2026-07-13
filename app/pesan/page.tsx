@@ -4,9 +4,14 @@ import Reveal from "@/components/Reveal";
 
 export const metadata = { title: "Pesan — JAGA" };
 
-export default function PesanPage() {
+export default function PesanPage({
+  searchParams,
+}: {
+  searchParams: { peran?: string };
+}) {
+  const peran = searchParams.peran === "pemberi" ? "pemberi" : "pekerja";
   return (
-    <AppShell peran="pekerja">
+    <AppShell peran={peran}>
       <div className="mx-auto max-w-5xl px-4 py-8 lg:px-8">
         <Reveal>
           <p className="font-mono text-sm tracking-widest text-stamp-blue">PESAN</p>

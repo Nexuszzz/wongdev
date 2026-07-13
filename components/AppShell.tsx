@@ -46,7 +46,7 @@ const NAV: Record<string, { href: string; label: string; d: string }[]> = {
   pemberi: [
     { href: "/pemberi", label: "Beranda", d: D.rumah },
     { href: "/lowongan/baru", label: "Pasang Lowongan", d: D.plus },
-    { href: "/pesan", label: "Pesan", d: D.chat },
+    { href: "/pesan?peran=pemberi", label: "Pesan", d: D.chat },
   ],
 };
 
@@ -55,7 +55,13 @@ const PROFIL: Record<string, { inisial: string; nama: string; sub: string }> = {
   pemberi: { inisial: "VD", nama: "Vila Dago Asri", sub: "8 kesepakatan selesai" },
 };
 
-function ProfileMenu({ profil }: { profil: { inisial: string; nama: string; sub: string } }) {
+function ProfileMenu({
+  profil,
+  peran,
+}: {
+  profil: { inisial: string; nama: string; sub: string };
+  peran: string;
+}) {
   const reduce = useReducedMotion();
   const [buka, setBuka] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -95,7 +101,7 @@ function ProfileMenu({ profil }: { profil: { inisial: string; nama: string; sub:
             </div>
             <Link
               role="menuitem"
-              href="/pengaturan"
+              href={`/pengaturan?peran=${peran}`}
               onClick={() => setBuka(false)}
               className="flex items-center gap-2.5 px-3 py-2.5 text-sm text-ink/80 transition-colors hover:bg-ink/5 hover:text-ink"
             >
@@ -202,7 +208,7 @@ export default function AppShell({
             </Link>
           ))}
         </nav>
-        <ProfileMenu profil={profil} />
+        <ProfileMenu profil={profil} peran={peran} />
       </aside>
 
       {/* Konten */}
@@ -216,7 +222,7 @@ export default function AppShell({
             JAGA
           </Link>
           <Link
-            href="/pengaturan"
+            href={`/pengaturan?peran=${peran}`}
             aria-label="Pengaturan akun"
             className="flex h-8 w-8 items-center justify-center rounded-md bg-stamp-blue font-display text-xs font-bold text-white"
           >

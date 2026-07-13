@@ -28,8 +28,8 @@ function Stepper({ step }: { step: number }) {
         <span className="absolute left-2 right-2 top-1/2 h-0.5 -translate-y-1/2 bg-ink/10" />
         <motion.span
           className="absolute left-2 top-1/2 h-0.5 -translate-y-1/2 bg-stamp-blue"
-          initial={reduce ? { width: `${((step - 1) / 3) * 100}%` } : { width: 0 }}
-          whileInView={{ width: `calc(${((step - 1) / 3) * 100}% - ${step === 4 ? 16 : 0}px)` }}
+          initial={reduce ? { width: `${((step - 1) / 3) * 96}%` } : { width: "0%" }}
+          whileInView={{ width: `${((step - 1) / 3) * 96}%` }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.15 }}
         />
