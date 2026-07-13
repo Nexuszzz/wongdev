@@ -1,9 +1,9 @@
 "use client";
 
-import { ReactNode } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 function Ikon({ d }: { d: string }) {
   return (
@@ -28,8 +28,11 @@ const D = {
   koper: "M3 8h18v12H3zM8 8V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3M3 13h18",
   chat: "M4 5h16v11H8l-4 4z",
   buku: "M4 19V5a2 2 0 0 1 2-2h13v14H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13",
+  bookmark: "M6 3h12v18l-6-4-6 4z",
   gear: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm7-3c0-.4 0-.8-.1-1.2l2-1.5-2-3.5-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.5 2 1.5a7.4 7.4 0 0 0 0 2.4l-2 1.5 2 3.5 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.5-2-1.5c.1-.4.1-.8.1-1.2z",
   plus: "M12 5v14M5 12h14",
+  tanya: "M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3m.1 4h.01M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z",
+  keluar: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4m7 14 5-5-5-5m5 5H9",
 };
 
 const NAV: Record<string, { href: string; label: string; d: string }[]> = {
@@ -38,13 +41,12 @@ const NAV: Record<string, { href: string; label: string; d: string }[]> = {
     { href: "/pekerja/lamaran", label: "Lamaran", d: D.koper },
     { href: "/pesan", label: "Pesan", d: D.chat },
     { href: "/pekerja/buku-kerja", label: "Buku Kerja", d: D.buku },
-    { href: "/pengaturan", label: "Pengaturan", d: D.gear },
+    { href: "/pekerja/tersimpan", label: "Tersimpan", d: D.bookmark },
   ],
   pemberi: [
     { href: "/pemberi", label: "Beranda", d: D.rumah },
     { href: "/lowongan/baru", label: "Pasang Lowongan", d: D.plus },
     { href: "/pesan", label: "Pesan", d: D.chat },
-    { href: "/pengaturan", label: "Pengaturan", d: D.gear },
   ],
 };
 
@@ -52,6 +54,104 @@ const PROFIL: Record<string, { inisial: string; nama: string; sub: string }> = {
   pekerja: { inisial: "AP", nama: "Andi Pratama", sub: "34 entri · ★ 4,9" },
   pemberi: { inisial: "VD", nama: "Vila Dago Asri", sub: "8 kesepakatan selesai" },
 };
+
+function ProfileMenu({ profil }: { profil: { inisial: string; nama: string; sub: string } }) {
+  const reduce = useReducedMotion();
+  const [buka, setBuka] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!buka) return;
+    const klikLuar = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setBuka(false);
+    };
+    const esc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setBuka(false);
+    };
+    document.addEventListener("mousedown", klikLuar);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("mousedown", klikLuar);
+      document.removeEventListener("keydown", esc);
+    };
+  }, [buka]);
+
+  return (
+    <div className="relative border-t border-ink/10 p-3" ref={ref}>
+      <AnimatePresence>
+        {buka && (
+          <motion.div
+            role="menu"
+            aria-label="Menu akun"
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.97 }}
+            transition={{ duration: 0.15, ease: "easeOut" }}
+            className="absolute bottom-full left-3 right-3 mb-2 origin-bottom overflow-hidden rounded-lg border border-ink/10 bg-white shadow-[0_8px_24px_rgba(28,43,58,0.16)]"
+          >
+            <div className="border-b border-ink/10 px-3 py-2.5">
+              <p className="truncate font-display text-sm font-semibold">{profil.nama}</p>
+              <p className="truncate font-mono text-[11px] text-ink/50">{profil.sub}</p>
+            </div>
+            <Link
+              role="menuitem"
+              href="/pengaturan"
+              onClick={() => setBuka(false)}
+              className="flex items-center gap-2.5 px-3 py-2.5 text-sm text-ink/80 transition-colors hover:bg-ink/5 hover:text-ink"
+            >
+              <Ikon d={D.gear} />
+              Pengaturan
+            </Link>
+            <Link
+              role="menuitem"
+              href="/#cara-kerja"
+              onClick={() => setBuka(false)}
+              className="flex items-center gap-2.5 px-3 py-2.5 text-sm text-ink/80 transition-colors hover:bg-ink/5 hover:text-ink"
+            >
+              <Ikon d={D.tanya} />
+              Bantuan
+            </Link>
+            <div className="border-t border-ink/10" role="separator" />
+            <Link
+              role="menuitem"
+              href="/"
+              className="flex items-center gap-2.5 px-3 py-2.5 text-sm text-alert transition-colors hover:bg-orange-50"
+            >
+              <Ikon d={D.keluar} />
+              Keluar
+            </Link>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <button
+        type="button"
+        onClick={() => setBuka((b) => !b)}
+        aria-expanded={buka}
+        aria-haspopup="menu"
+        className="flex w-full items-center gap-3 rounded-md p-2 text-left transition-colors hover:bg-ink/5"
+      >
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-stamp-blue font-display text-sm font-bold text-white">
+          {profil.inisial}
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="truncate font-display text-sm font-semibold">{profil.nama}</p>
+          <p className="truncate font-mono text-[11px] text-ink/50">{profil.sub}</p>
+        </div>
+        <motion.span
+          animate={{ rotate: buka ? 180 : 0 }}
+          transition={{ duration: 0.15 }}
+          className="text-ink/40"
+          aria-hidden="true"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+            <path d="m6 15 6-6 6 6" />
+          </svg>
+        </motion.span>
+      </button>
+    </div>
+  );
+}
 
 // App shell ala produk sungguhan: sidebar persisten di desktop, tab bar di mobile.
 export default function AppShell({
@@ -102,20 +202,7 @@ export default function AppShell({
             </Link>
           ))}
         </nav>
-        <div className="border-t border-ink/10 p-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-md bg-stamp-blue font-display text-sm font-bold text-white">
-              {profil.inisial}
-            </div>
-            <div className="min-w-0 flex-1">
-              <p className="truncate font-display text-sm font-semibold">{profil.nama}</p>
-              <p className="truncate font-mono text-[11px] text-ink/50">{profil.sub}</p>
-            </div>
-          </div>
-          <Link href="/" className="nav-link mt-3 inline-block text-xs text-ink/50">
-            Keluar
-          </Link>
-        </div>
+        <ProfileMenu profil={profil} />
       </aside>
 
       {/* Konten */}
@@ -128,9 +215,13 @@ export default function AppShell({
             </span>
             JAGA
           </Link>
-          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-stamp-blue font-display text-xs font-bold text-white">
+          <Link
+            href="/pengaturan"
+            aria-label="Pengaturan akun"
+            className="flex h-8 w-8 items-center justify-center rounded-md bg-stamp-blue font-display text-xs font-bold text-white"
+          >
             {profil.inisial}
-          </div>
+          </Link>
         </div>
 
         <main className="pb-20 lg:pb-0">{children}</main>
