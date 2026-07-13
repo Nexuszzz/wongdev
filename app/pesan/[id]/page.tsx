@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import Header from "@/components/Header";
+import AppShell from "@/components/AppShell";
+import BackButton from "@/components/BackButton";
 import ChatDemo from "@/components/ChatDemo";
 import { DEMO_CHATS } from "@/lib/demo";
 
@@ -8,13 +9,20 @@ export default function PercakapanPage({ params }: { params: { id: string } }) {
   if (!chat) notFound();
 
   return (
-    <>
-      <Header />
-      <main className="mx-auto flex min-h-[70vh] max-w-2xl flex-col px-4 py-8">
-        <h1 className="font-display text-xl font-bold">{chat.nama}</h1>
-        <p className="text-sm text-ink/60">Terkait: {chat.terkait}</p>
+    <AppShell peran="pekerja">
+      <div className="mx-auto flex min-h-[70vh] max-w-2xl flex-col px-4 py-8 lg:px-8">
+        <BackButton fallback="/pesan" label="Kembali ke Pesan" />
+        <div className="mt-4 flex items-center gap-3 border-b border-ink/10 pb-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-md bg-ink font-display text-sm font-bold text-paper">
+            {chat.nama.charAt(0)}
+          </div>
+          <div>
+            <h1 className="font-display text-lg font-bold">{chat.nama}</h1>
+            <p className="font-mono text-xs text-ink/50">Terkait: {chat.terkait}</p>
+          </div>
+        </div>
         <ChatDemo awal={chat.pesan} />
-      </main>
-    </>
+      </div>
+    </AppShell>
   );
 }
