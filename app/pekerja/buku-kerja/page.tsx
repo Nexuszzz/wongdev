@@ -29,7 +29,7 @@ export default function BukuKerjaPage() {
           ].map((s, i) => (
             <Reveal key={s.label} delay={i * 0.08}>
               <div className="card-elev p-4 text-center">
-                <p className="font-mono text-2xl font-bold text-upah-gold">
+                <p className="font-mono text-xl font-bold text-upah-gold sm:text-2xl">
                   <CountUp to={s.to} suffix={s.suffix} decimals={s.decimals ?? 0} duration={1} />
                 </p>
                 <p className="mt-1 text-xs text-ink/60">{s.label}</p>

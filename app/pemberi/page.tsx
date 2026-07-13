@@ -45,7 +45,7 @@ export default function PemberiPage({
           ].map((s, i) => (
             <Reveal key={s.label} delay={i * 0.08}>
               <Card className="transition-transform duration-150 hover:-translate-y-0.5">
-                <p className="font-mono text-3xl font-bold text-upah-gold">
+                <p className="font-mono text-2xl font-bold text-upah-gold sm:text-3xl">
                   <CountUp to={s.to} suffix={s.suffix} duration={1} />
                 </p>
                 <p className="mt-1 text-sm text-ink/60">{s.label}</p>

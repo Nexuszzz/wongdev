@@ -84,7 +84,7 @@ function ProfileMenu({
   }, [buka]);
 
   return (
-    <div className="relative border-t border-ink/10 p-3" ref={ref}>
+    <div className="relative border-t border-ink/10 p-2 lg:p-3" ref={ref}>
       <AnimatePresence>
         {buka && (
           <motion.div
@@ -94,7 +94,7 @@ function ProfileMenu({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute bottom-full left-3 right-3 mb-2 origin-bottom overflow-hidden rounded-lg border border-ink/10 bg-white shadow-[0_8px_24px_rgba(28,43,58,0.16)]"
+            className="absolute bottom-3 left-full z-50 ml-2 w-56 origin-bottom-left overflow-hidden rounded-lg border border-ink/10 bg-white shadow-[0_8px_24px_rgba(28,43,58,0.16)] lg:bottom-full lg:left-3 lg:right-3 lg:mb-2 lg:ml-0 lg:w-auto lg:origin-bottom"
           >
             <div className="border-b border-ink/10 px-3 py-2.5">
               <p className="truncate font-display text-sm font-semibold">{profil.nama}</p>
@@ -136,19 +136,19 @@ function ProfileMenu({
         onClick={() => setBuka((b) => !b)}
         aria-expanded={buka}
         aria-haspopup="menu"
-        className="flex w-full items-center gap-3 rounded-md p-2 text-left transition-colors hover:bg-ink/5"
+        className="flex w-full items-center justify-center gap-3 rounded-md p-2 text-left transition-colors hover:bg-ink/5 lg:justify-start"
       >
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-stamp-blue font-display text-sm font-bold text-white">
           {profil.inisial}
         </div>
-        <div className="min-w-0 flex-1">
+        <div className="hidden min-w-0 flex-1 lg:block">
           <p className="truncate font-display text-sm font-semibold">{profil.nama}</p>
           <p className="truncate font-mono text-[11px] text-ink/50">{profil.sub}</p>
         </div>
         <motion.span
           animate={{ rotate: buka ? 180 : 0 }}
           transition={{ duration: 0.15 }}
-          className="text-ink/40"
+          className="hidden text-ink/40 lg:inline"
           aria-hidden="true"
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
@@ -176,8 +176,8 @@ export default function AppShell({
   return (
     <div className="flex min-h-screen">
       {/* Sidebar desktop */}
-      <aside className="sticky top-0 hidden h-screen w-60 flex-col border-r border-ink/10 bg-white lg:flex">
-        <div className="flex items-center justify-between px-5 py-5">
+      <aside className="sticky top-0 hidden h-screen w-[72px] flex-col border-r border-ink/10 bg-white md:flex lg:w-60">
+        <div className="flex items-center justify-center px-2 py-5 lg:justify-between lg:px-5">
           <Link
             href="/"
             className="group flex items-center gap-2 font-display text-xl font-bold text-stamp-blue"
@@ -185,16 +185,17 @@ export default function AppShell({
             <span className="inline-block -rotate-6 border-2 border-stamp-red px-1 font-mono text-xs font-bold text-stamp-red transition-transform duration-150 group-hover:rotate-0">
               JG
             </span>
-            JAGA
+            <span className="hidden lg:inline">JAGA</span>
           </Link>
-          <ThemeToggle />
+          <ThemeToggle className="hidden lg:flex" />
         </div>
-        <nav className="flex-1 space-y-1 px-3 pt-2" aria-label="Navigasi utama">
+        <nav className="flex-1 space-y-1 px-2 pt-2 lg:px-3" aria-label="Navigasi utama">
           {nav.map((n) => (
             <Link
               key={n.href}
               href={n.href}
-              className={`relative flex items-center gap-3 rounded-md px-3 py-2.5 text-sm transition-colors ${
+              title={n.label}
+              className={`relative flex items-center justify-center gap-3 rounded-md px-0 py-2.5 text-sm transition-colors lg:justify-start lg:px-3 ${
                 aktif(n.href) ? "font-semibold text-stamp-blue" : "text-ink/70 hover:bg-ink/5 hover:text-ink"
               }`}
             >
@@ -208,7 +209,7 @@ export default function AppShell({
               <span className="relative">
                 <Ikon d={n.d} />
               </span>
-              <span className="relative">{n.label}</span>
+              <span className="relative hidden lg:inline">{n.label}</span>
             </Link>
           ))}
         </nav>
@@ -218,7 +219,7 @@ export default function AppShell({
       {/* Konten */}
       <div className="min-w-0 flex-1">
         {/* Top bar mobile */}
-        <div className="sticky top-0 z-40 flex items-center justify-between border-b border-ink/10 bg-paper/85 px-4 py-3 backdrop-blur lg:hidden">
+        <div className="sticky top-0 z-40 flex items-center justify-between border-b border-ink/10 bg-paper/85 px-4 py-3 backdrop-blur md:hidden">
           <Link href="/" className="flex items-center gap-2 font-display text-lg font-bold text-stamp-blue">
             <span className="inline-block -rotate-6 border-2 border-stamp-red px-1 font-mono text-[10px] font-bold text-stamp-red">
               JG
@@ -237,12 +238,12 @@ export default function AppShell({
           </div>
         </div>
 
-        <main className="pb-20 lg:pb-0">{children}</main>
+        <main className="pb-20 md:pb-0">{children}</main>
       </div>
 
       {/* Tab bar mobile */}
       <nav
-        className="fixed inset-x-0 bottom-0 z-40 flex justify-around border-t border-ink/10 bg-white/95 py-2 backdrop-blur lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 flex justify-around border-t border-ink/10 bg-white/95 py-2 backdrop-blur md:hidden"
         aria-label="Navigasi bawah"
       >
         {nav.slice(0, 4).map((n) => (
