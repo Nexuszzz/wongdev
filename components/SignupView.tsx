@@ -124,8 +124,8 @@ export default function SignupView() {
               {/* Kartu pilihan peran */}
               <div className="grid grid-cols-2 gap-3" role="radiogroup" aria-label="Daftar sebagai">
                 {[
-                  { val: "worker", judul: "Pekerja", desc: "Cari kerja & bangun buku kerja", ikon: "\ud83d\udee0\ufe0f" },
-                  { val: "employer", judul: "Pemberi Kerja", desc: "Pasang lowongan & rekrut", ikon: "\ud83d\udccb" },
+                  { val: "worker", judul: "Pekerja", desc: "Cari kerja & bangun buku kerja" },
+                  { val: "employer", judul: "Pemberi Kerja", desc: "Pasang lowongan & rekrut" },
                 ].map((r) => (
                   <motion.button
                     key={r.val}
@@ -140,9 +140,8 @@ export default function SignupView() {
                         : "border-ink/15 bg-white hover:border-ink/30"
                     }`}
                   >
-                    <span className="text-xl" aria-hidden="true">{r.ikon}</span>
-                    <span className="mt-1 block font-display text-sm font-semibold">{r.judul}</span>
-                    <span className="mt-0.5 block text-xs text-ink/60">{r.desc}</span>
+                    <span className="block font-display text-sm font-semibold">{r.judul}</span>
+                    <span className="mt-1 block text-xs text-ink/60">{r.desc}</span>
                   </motion.button>
                 ))}
               </div>
