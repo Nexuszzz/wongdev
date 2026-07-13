@@ -23,13 +23,13 @@ export default function LandingPage() {
               Tiga langkah menuju jejak kerja yang sah
             </h2>
           </Reveal>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0">
             {[
               ["01", "Sepakati kerja", "Pemberi kerja memasang lowongan yang lolos Kalkulator Upah Wajar. Pekerja melamar, kedua pihak menyepakati upah dan durasi."],
               ["02", "Kesepakatan tercatat", "Setiap kesepakatan mendapat kode unik JAG-2026-XXXXXX yang tersimpan permanen — bukti kerja yang tidak bisa hilang."],
               ["03", "Distempel selesai", "Pekerjaan selesai distempel sah di buku kerja, lengkap dengan penilaian dua arah. Jejak kerja Anda tumbuh setiap hari."],
             ].map(([no, judul, isi], i) => (
-              <Reveal key={no} delay={i * 0.1}>
+              <Reveal key={no} delay={i * 0.1} className="min-w-[270px] shrink-0 snap-start md:min-w-0">
                 <Card className="h-full transition-transform duration-150 hover:-translate-y-1">
                   <p className="font-mono text-sm text-stamp-blue">{no}</p>
                   <h3 className="mt-1 font-display text-xl font-semibold">{judul}</h3>
@@ -93,9 +93,9 @@ export default function LandingPage() {
                 Dipercaya dua sisi
               </h2>
             </Reveal>
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
+            <div className="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0">
               {TESTIMONI.map((t, i) => (
-                <Reveal key={t.name} delay={i * 0.1}>
+                <Reveal key={t.name} delay={i * 0.1} className="min-w-[280px] shrink-0 snap-start md:min-w-0">
                   <figure className="flex h-full flex-col justify-between rounded-lg border border-ink/15 bg-paper p-6 transition-transform duration-150 hover:-translate-y-1">
                     <blockquote className="text-sm leading-relaxed">“{t.quote}”</blockquote>
                     <figcaption className="mt-5 border-t border-dashed border-ink/20 pt-4">

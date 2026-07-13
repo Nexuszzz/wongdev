@@ -49,17 +49,21 @@ export default function PassbookStack() {
             }}
             whileHover={reduce ? {} : { y: -3, rotate: 0, scale: 1.01 }}
             transition={{ duration: 0.3, delay: 0.3 + i * 0.15, ease: "easeOut" }}
-            className="serrated-left ledger-lines relative mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-r-lg border border-ink/15 bg-white py-4 pl-8 pr-4 shadow-[0_1px_0_rgba(28,43,58,0.06)]"
+            className="serrated-left ledger-lines relative mb-3 flex items-center gap-3 rounded-r-lg border border-ink/15 bg-white py-4 pl-8 pr-4 shadow-[0_1px_0_rgba(28,43,58,0.06)]"
           >
             <div className="min-w-0 flex-1">
-              <p className="font-mono text-xs text-ink/60">
+              <p className="truncate font-mono text-xs text-ink/60">
                 {e.code} · {e.date}
               </p>
-              <p className="font-display font-semibold">{e.title}</p>
-              <p className="text-sm text-ink/70">{e.party}</p>
+              <p className="truncate font-display font-semibold">{e.title}</p>
+              <p className="truncate text-sm text-ink/70">{e.party}</p>
             </div>
-            <p className="whitespace-nowrap font-mono text-lg font-bold text-upah-gold">{e.wage}</p>
-            <StampBadge label="SELESAI · SAH" delay={reduce ? 0 : 1 + i * 0.35} />
+            <div className="flex shrink-0 flex-col items-end gap-1.5">
+              <p className="whitespace-nowrap font-mono text-base font-bold text-upah-gold sm:text-lg">
+                {e.wage}
+              </p>
+              <StampBadge label="SELESAI · SAH" delay={reduce ? 0 : 1 + i * 0.35} />
+            </div>
           </motion.div>
         ))}
         <p className="mt-2 text-center font-mono text-xs text-ink/50">
