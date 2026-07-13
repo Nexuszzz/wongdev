@@ -27,12 +27,20 @@ export default function PemberiPage({
               <h1 className="mt-1 font-display text-3xl font-bold">Halo, Vila Dago Asri 👋</h1>
               <p className="mt-1 text-ink/70">3 pelamar baru menunggu jawaban Anda.</p>
             </div>
-            <Link
-              href="/lowongan/baru"
-              className="rounded-md bg-stamp-blue px-5 py-2.5 text-sm font-medium text-white transition-transform duration-150 hover:-translate-y-0.5"
-            >
-              + Pasang Lowongan
-            </Link>
+            <div className="flex gap-2">
+              <Link
+                href="/pengaturan"
+                className="press rounded-md border border-ink/25 px-5 py-2.5 text-sm font-medium transition-transform duration-150 hover:-translate-y-0.5"
+              >
+                Pengaturan
+              </Link>
+              <Link
+                href="/lowongan/baru"
+                className="press rounded-md bg-stamp-blue px-5 py-2.5 text-sm font-medium text-white transition-transform duration-150 hover:-translate-y-0.5"
+              >
+                + Pasang Lowongan
+              </Link>
+            </div>
           </div>
         </Reveal>
         <Note message={searchParams.sukses} tone="success" />

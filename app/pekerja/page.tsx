@@ -32,10 +32,16 @@ export default function PekerjaPage() {
                   <div className="flex h-12 w-12 items-center justify-center rounded-md bg-stamp-blue font-display text-lg font-bold text-white">
                     AP
                   </div>
-                  <div>
+                  <div className="flex-1">
                     <p className="font-display font-semibold">Andi Pratama</p>
                     <p className="font-mono text-xs text-ink/60">34 entri · ★ 4,9</p>
                   </div>
+                  <Link
+                    href="/pengaturan"
+                    className="nav-link font-mono text-xs text-stamp-blue"
+                  >
+                    Pengaturan
+                  </Link>
                 </div>
                 <div className="mt-4">
                   <div className="flex justify-between text-xs">

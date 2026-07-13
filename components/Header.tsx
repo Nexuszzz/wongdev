@@ -24,6 +24,9 @@ export default function Header() {
           <Link href="/#pemberi-kerja" className="nav-link hidden md:inline">
             Untuk Pemberi Kerja
           </Link>
+          <Link href="/pengaturan" className="nav-link hidden sm:inline" aria-label="Pengaturan">
+            Pengaturan
+          </Link>
           <Link href="/masuk" className="nav-link">
             Masuk
           </Link>
