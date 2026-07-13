@@ -160,6 +160,95 @@ function ProfileMenu({
   );
 }
 
+// Menu profil versi ponsel: dropdown dari avatar di top bar — berisi Keluar.
+function MobileMenu({
+  profil,
+  peran,
+}: {
+  profil: { inisial: string; nama: string; sub: string };
+  peran: string;
+}) {
+  const reduce = useReducedMotion();
+  const [buka, setBuka] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!buka) return;
+    const klikLuar = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setBuka(false);
+    };
+    const esc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setBuka(false);
+    };
+    document.addEventListener("mousedown", klikLuar);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("mousedown", klikLuar);
+      document.removeEventListener("keydown", esc);
+    };
+  }, [buka]);
+
+  return (
+    <div className="relative" ref={ref}>
+      <button
+        type="button"
+        onClick={() => setBuka((b) => !b)}
+        aria-expanded={buka}
+        aria-haspopup="menu"
+        aria-label="Menu akun"
+        className="flex h-8 w-8 items-center justify-center rounded-md bg-stamp-blue font-display text-xs font-bold text-white"
+      >
+        {profil.inisial}
+      </button>
+      <AnimatePresence>
+        {buka && (
+          <motion.div
+            role="menu"
+            aria-label="Menu akun"
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.97 }}
+            transition={{ duration: 0.15, ease: "easeOut" }}
+            className="absolute right-0 top-full z-50 mt-2 w-56 origin-top-right overflow-hidden rounded-lg border border-ink/10 bg-white shadow-[0_8px_24px_rgba(28,43,58,0.16)]"
+          >
+            <div className="border-b border-ink/10 px-3 py-2.5">
+              <p className="truncate font-display text-sm font-semibold">{profil.nama}</p>
+              <p className="truncate font-mono text-[11px] text-ink/50">{profil.sub}</p>
+            </div>
+            <Link
+              role="menuitem"
+              href={`/pengaturan?peran=${peran}`}
+              onClick={() => setBuka(false)}
+              className="flex items-center gap-2.5 px-3 py-2.5 text-sm text-ink/80 transition-colors hover:bg-ink/5 hover:text-ink"
+            >
+              <Ikon d={D.gear} />
+              Pengaturan
+            </Link>
+            <Link
+              role="menuitem"
+              href="/#cara-kerja"
+              onClick={() => setBuka(false)}
+              className="flex items-center gap-2.5 px-3 py-2.5 text-sm text-ink/80 transition-colors hover:bg-ink/5 hover:text-ink"
+            >
+              <Ikon d={D.tanya} />
+              Bantuan
+            </Link>
+            <div className="border-t border-ink/10" role="separator" />
+            <Link
+              role="menuitem"
+              href="/"
+              className="flex items-center gap-2.5 px-3 py-2.5 text-sm text-alert transition-colors hover:bg-orange-50"
+            >
+              <Ikon d={D.keluar} />
+              Keluar
+            </Link>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 // App shell ala produk sungguhan: sidebar persisten di desktop, tab bar di mobile.
 export default function AppShell({
   peran,
@@ -228,13 +317,7 @@ export default function AppShell({
           </Link>
           <div className="flex items-center gap-2">
             <ThemeToggle />
-            <Link
-              href={`/pengaturan?peran=${peran}`}
-              aria-label="Pengaturan akun"
-              className="flex h-8 w-8 items-center justify-center rounded-md bg-stamp-blue font-display text-xs font-bold text-white"
-            >
-              {profil.inisial}
-            </Link>
+            <MobileMenu profil={profil} peran={peran} />
           </div>
         </div>
 
