@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ThemeToggle from "./ThemeToggle";
 
 // Header statis — frontend berjalan tanpa backend.
 export default function Header() {
@@ -24,6 +25,7 @@ export default function Header() {
           <Link href="/#pemberi-kerja" className="nav-link hidden md:inline">
             Untuk Pemberi Kerja
           </Link>
+          <ThemeToggle />
           <Link href="/masuk" className="nav-link">
             Masuk
           </Link>

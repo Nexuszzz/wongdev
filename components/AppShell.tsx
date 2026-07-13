@@ -4,6 +4,7 @@ import { ReactNode, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import ThemeToggle from "./ThemeToggle";
 
 function Ikon({ d }: { d: string }) {
   return (
@@ -176,15 +177,18 @@ export default function AppShell({
     <div className="flex min-h-screen">
       {/* Sidebar desktop */}
       <aside className="sticky top-0 hidden h-screen w-60 flex-col border-r border-ink/10 bg-white lg:flex">
-        <Link
-          href="/"
-          className="group flex items-center gap-2 px-5 py-5 font-display text-xl font-bold text-stamp-blue"
-        >
-          <span className="inline-block -rotate-6 border-2 border-stamp-red px-1 font-mono text-xs font-bold text-stamp-red transition-transform duration-150 group-hover:rotate-0">
-            JG
-          </span>
-          JAGA
-        </Link>
+        <div className="flex items-center justify-between px-5 py-5">
+          <Link
+            href="/"
+            className="group flex items-center gap-2 font-display text-xl font-bold text-stamp-blue"
+          >
+            <span className="inline-block -rotate-6 border-2 border-stamp-red px-1 font-mono text-xs font-bold text-stamp-red transition-transform duration-150 group-hover:rotate-0">
+              JG
+            </span>
+            JAGA
+          </Link>
+          <ThemeToggle />
+        </div>
         <nav className="flex-1 space-y-1 px-3 pt-2" aria-label="Navigasi utama">
           {nav.map((n) => (
             <Link
@@ -221,13 +225,16 @@ export default function AppShell({
             </span>
             JAGA
           </Link>
-          <Link
-            href={`/pengaturan?peran=${peran}`}
-            aria-label="Pengaturan akun"
-            className="flex h-8 w-8 items-center justify-center rounded-md bg-stamp-blue font-display text-xs font-bold text-white"
-          >
-            {profil.inisial}
-          </Link>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <Link
+              href={`/pengaturan?peran=${peran}`}
+              aria-label="Pengaturan akun"
+              className="flex h-8 w-8 items-center justify-center rounded-md bg-stamp-blue font-display text-xs font-bold text-white"
+            >
+              {profil.inisial}
+            </Link>
+          </div>
         </div>
 
         <main className="pb-20 lg:pb-0">{children}</main>

@@ -18,8 +18,19 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${archivo.variable} ${publicSans.variable} ${spaceMono.variable}`}>
-      <body className="min-h-screen bg-paper font-body text-ink antialiased">{children}</body>
+    <html
+      lang="id"
+      suppressHydrationWarning
+      className={`${archivo.variable} ${publicSans.variable} ${spaceMono.variable}`}
+    >
+      <body className="min-h-screen bg-paper font-body text-ink antialiased">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("tema")==="dark")document.documentElement.classList.add("dark")}catch(e){}`,
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

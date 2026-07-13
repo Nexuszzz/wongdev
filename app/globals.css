@@ -12,6 +12,64 @@
   --alert: #b54708; /* error form & peringatan upah */
 }
 
+/* Mode gelap \"arsip malam\" — kertas jadi tinta, tinta jadi kertas */
+.dark {
+  --paper: #0f151c;
+  --ink: #e7e4db;
+  --stamp-blue: #8fb3e8;
+  --stamp-red: #e0796b;
+  --upah-gold: #d9a73e;
+  --alert: #e8935a;
+}
+
+/* Permukaan hardcoded ikut gelap */
+.dark .bg-white,
+.dark .card-elev {
+  background-color: #171f29;
+}
+.dark .bg-blue-50 {
+  background-color: rgba(143, 179, 232, 0.12);
+}
+.dark .bg-orange-50 {
+  background-color: rgba(232, 147, 90, 0.12);
+}
+.dark .tint-featured {
+  background: linear-gradient(135deg, #171f29 0%, #1b2634 100%);
+}
+.dark .ledger-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 26px,
+    rgba(231, 228, 219, 0.06) 26px,
+    rgba(231, 228, 219, 0.06) 27px
+  );
+}
+.dark ::selection {
+  color: #0f151c;
+}
+
+/* Transisi tema ink-blot: matikan animasi bawaan view transition,
+   biarkan clip-path circle dari ThemeToggle yang bekerja */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
 body {
   background: var(--paper);
   color: var(--ink);
