@@ -1,62 +1,89 @@
 import Link from "next/link";
-import Header from "@/components/Header";
+import AppShell from "@/components/AppShell";
 import JobSearch from "@/components/JobSearch";
 import { PassbookEntry } from "@/components/PassbookEntry";
+import ProgressRing from "@/components/ProgressRing";
 import Reveal from "@/components/Reveal";
-import { DEMO_ENTRIES, DEMO_LAMARAN } from "@/lib/demo";
+import { DEMO_ENTRIES, DEMO_JOBS, DEMO_LAMARAN } from "@/lib/demo";
+import { rupiah } from "@/lib/format";
+import { KATEGORI } from "@/lib/wage";
 
-// Area pekerja: cari kerja + ringkasan buku kerja.
+// Beranda pekerja: lowongan pilihan + pencarian + right rail profil.
 export default function PekerjaPage() {
+  const unggulan = DEMO_JOBS.slice(0, 2);
   return (
-    <>
-      <Header />
-      <main className="mx-auto max-w-6xl px-4 py-8">
+    <AppShell peran="pekerja">
+      <div className="mx-auto max-w-6xl px-4 py-8 lg:px-8">
         <Reveal>
-          <p className="font-mono text-sm tracking-widest text-stamp-blue">AREA PEKERJA</p>
+          <p className="font-mono text-sm tracking-widest text-stamp-blue">BERANDA</p>
           <h1 className="mt-1 font-display text-3xl font-bold">Halo, Andi 👋</h1>
           <p className="mt-1 text-ink/70">
             6 lowongan cocok dengan keahlian Anda hari ini — semuanya lolos Upah Wajar.
           </p>
         </Reveal>
 
-        <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1fr_320px]">
+        {/* Lowongan pilihan */}
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          {unggulan.map((j, i) => (
+            <Reveal key={j.id} delay={i * 0.1}>
+              <Link
+                href={`/lowongan/${j.id}`}
+                className="card-elev tint-featured relative block overflow-hidden p-5"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-3 -top-6 font-display text-[7rem] font-bold leading-none text-stamp-blue/5"
+                >
+                  {j.employer.charAt(0)}
+                </span>
+                <span className="relative inline-block rounded-full border border-stamp-blue/30 bg-white px-2.5 py-0.5 font-mono text-[11px] text-stamp-blue">
+                  ✦ Pilihan untuk Anda
+                </span>
+                <p className="relative mt-3 font-display text-lg font-semibold">{j.title}</p>
+                <p className="relative mt-0.5 text-sm text-ink/70">
+                  {j.employer} · {j.location}
+                </p>
+                <div className="relative mt-4 flex items-center justify-between">
+                  <p className="font-mono text-lg font-bold text-upah-gold">
+                    {rupiah(j.wage)}
+                    <span className="text-xs font-normal text-ink/50">/hari</span>
+                  </p>
+                  <span className="font-mono text-xs text-ink/50">
+                    {KATEGORI[j.category]?.label}
+                  </span>
+                </div>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+
+        <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1fr_320px]">
           <Reveal delay={0.1}>
-            <JobSearch />
+            <h2 className="font-display text-xl font-semibold">Semua Lowongan</h2>
+            <div className="mt-4">
+              <JobSearch />
+            </div>
           </Reveal>
 
           <aside className="space-y-4">
-            {/* Profil */}
+            {/* Profil dengan ring */}
             <Reveal delay={0.15}>
-              <div className="rounded-lg border border-ink/15 bg-white p-5">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-md bg-stamp-blue font-display text-lg font-bold text-white">
-                    AP
-                  </div>
+              <div className="card-elev p-5">
+                <div className="flex items-center gap-4">
+                  <ProgressRing value={80} />
                   <div className="flex-1">
                     <p className="font-display font-semibold">Andi Pratama</p>
                     <p className="font-mono text-xs text-ink/60">34 entri · ★ 4,9</p>
+                    <Link href="/pengaturan" className="nav-link mt-1 inline-block font-mono text-xs text-stamp-blue">
+                      Lengkapi profil →
+                    </Link>
                   </div>
-                  <Link
-                    href="/pengaturan"
-                    className="nav-link font-mono text-xs text-stamp-blue"
-                  >
-                    Pengaturan
-                  </Link>
                 </div>
-                <div className="mt-4">
-                  <div className="flex justify-between text-xs">
-                    <span className="text-ink/60">Kelengkapan profil</span>
-                    <span className="font-mono font-bold text-stamp-blue">80%</span>
-                  </div>
-                  <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-ink/10">
-                    <div className="h-full w-4/5 rounded-full bg-stamp-blue" />
-                  </div>
-                  <p className="mt-2 text-xs text-ink/60">
-                    Tambahkan nomor HP untuk mencapai 100% — profil lengkap 3× lebih sering
-                    dihubungi.
-                  </p>
-                </div>
-                <div className="mt-4 flex flex-wrap gap-1.5">
+                <p className="mt-3 text-xs text-ink/60">
+                  Tambahkan nomor HP untuk mencapai 100% — profil lengkap 3× lebih sering
+                  dihubungi.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-1.5">
                   {["Tukang Kebun", "Buruh Angkut", "Kurir"].map((s) => (
                     <span
                       key={s}
@@ -71,7 +98,7 @@ export default function PekerjaPage() {
 
             {/* Buku kerja mini */}
             <Reveal delay={0.2}>
-              <div className="rounded-lg border border-ink/15 bg-white p-5">
+              <div className="card-elev p-5">
                 <div className="flex items-center justify-between">
                   <h2 className="font-display font-semibold">Buku Kerja</h2>
                   <Link
@@ -98,10 +125,15 @@ export default function PekerjaPage() {
               </div>
             </Reveal>
 
-            {/* Lamaran berjalan */}
+            {/* Lamaran mini */}
             <Reveal delay={0.25}>
-              <div className="rounded-lg border border-ink/15 bg-white p-5">
-                <h2 className="font-display font-semibold">Lamaran Berjalan</h2>
+              <div className="card-elev p-5">
+                <div className="flex items-center justify-between">
+                  <h2 className="font-display font-semibold">Lamaran Berjalan</h2>
+                  <Link href="/pekerja/lamaran" className="font-mono text-xs text-stamp-blue hover:underline">
+                    Lihat semua →
+                  </Link>
+                </div>
                 <ul className="mt-3 space-y-3">
                   {DEMO_LAMARAN.map((a) => (
                     <li key={a.id} className="flex items-center justify-between gap-2 text-sm">
@@ -124,7 +156,7 @@ export default function PekerjaPage() {
             </Reveal>
           </aside>
         </div>
-      </main>
-    </>
+      </div>
+    </AppShell>
   );
 }
