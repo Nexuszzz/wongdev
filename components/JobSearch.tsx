@@ -126,9 +126,12 @@ export default function JobSearch() {
                 </button>
                 <Link
                   href={`/lowongan/${j.id}`}
-                  className="rounded-md bg-stamp-blue px-4 py-2 text-sm font-medium text-white transition-transform duration-150 hover:-translate-y-0.5"
+                  className="press rounded-md bg-stamp-blue px-4 py-2 text-sm font-medium text-white transition-transform duration-150 hover:-translate-y-0.5"
                 >
-                  Lamar
+                  Lamar{" "}
+                  <span className="inline-block transition-transform duration-150 group-hover:translate-x-0.5">
+                    →
+                  </span>
                 </Link>
               </div>
             </motion.li>

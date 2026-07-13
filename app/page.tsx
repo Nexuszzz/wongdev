@@ -44,7 +44,7 @@ export default function LandingPage() {
         <section id="pemberi-kerja" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-20">
           <div className="grid gap-4 md:grid-cols-2">
             <Reveal>
-            <div className="h-full rounded-lg bg-ink p-8 text-paper md:p-10">
+            <div className="grain h-full rounded-lg bg-ink p-8 text-paper md:p-10">
               <p className="font-mono text-sm tracking-widest text-upah-gold">UNTUK PEKERJA</p>
               <h3 className="mt-3 font-display text-2xl font-semibold md:text-3xl">
                 CV Anda adalah kerja Anda
@@ -113,7 +113,7 @@ export default function LandingPage() {
         </section>
 
         {/* CTA akhir */}
-        <section className="bg-ink">
+        <section className="grain bg-ink">
           <div className="mx-auto max-w-6xl px-4 py-20 text-center">
             <Reveal>
               <StampOnView label="TERCATAT · SAH" className="border-stamp-red text-stamp-red" />

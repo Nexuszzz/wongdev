@@ -25,7 +25,7 @@ export default function PassbookStack() {
           }}
           whileHover={reduce ? {} : { y: -3, rotate: 0, scale: 1.01 }}
           transition={{ duration: 0.3, delay: 0.3 + i * 0.15, ease: "easeOut" }}
-          className="serrated-left relative mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-r-lg border border-ink/15 bg-white py-4 pl-8 pr-4 shadow-[0_1px_0_rgba(28,43,58,0.06)]"
+          className="serrated-left ledger-lines relative mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-r-lg border border-ink/15 bg-white py-4 pl-8 pr-4 shadow-[0_1px_0_rgba(28,43,58,0.06)]"
         >
           <div className="min-w-0 flex-1">
             <p className="font-mono text-xs text-ink/60">

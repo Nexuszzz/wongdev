@@ -13,7 +13,7 @@ export default function KesepakatanDemo({ mulaiSelesai }: { mulaiSelesai: boolea
 
   return (
     <>
-      <div className="serrated-left relative rounded-r-lg border border-ink/15 bg-white py-6 pl-10 pr-6">
+      <div className="serrated-left ledger-lines relative rounded-r-lg border border-ink/15 bg-white py-6 pl-10 pr-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="font-mono text-sm tracking-wide text-ink/60">JAG-2026-R5TN2C</p>

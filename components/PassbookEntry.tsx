@@ -18,7 +18,7 @@ export function PassbookEntry({
   status: "ongoing" | "completed" | "disputed";
 }) {
   return (
-    <div className="serrated-left relative flex flex-wrap items-center gap-x-4 gap-y-2 rounded-r-lg border border-ink/15 bg-white py-4 pl-8 pr-4">
+    <div className="serrated-left ledger-lines relative flex flex-wrap items-center gap-x-4 gap-y-2 rounded-r-lg border border-ink/15 bg-white py-4 pl-8 pr-4 transition-transform duration-150 hover:-translate-y-0.5">
       <div className="min-w-0 flex-1">
         <p className="font-mono text-xs text-ink/60">
           {code} · {date}

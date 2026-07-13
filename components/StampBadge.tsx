@@ -23,6 +23,7 @@ export default function StampBadge({
       <motion.span
         initial={reduce ? { opacity: 1, rotate: -6 } : { scale: 1.4, rotate: -8, opacity: 0 }}
         animate={{ scale: 1, rotate: -6, opacity: 1 }}
+        whileHover={reduce ? {} : { rotate: -3, scale: 1.05 }}
         transition={{ duration: 0.15, ease: [0.34, 1.56, 0.64, 1], delay }}
         className="stamp inline-block select-none whitespace-nowrap border-[3px] border-double border-stamp-red px-3 py-1 font-display text-xs font-bold tracking-widest text-stamp-red"
       >

@@ -20,7 +20,7 @@ export function Button({
   }[variant];
   return (
     <button
-      className={`rounded-md px-4 py-2 text-sm font-medium transition-transform duration-150 hover:-translate-y-0.5 disabled:opacity-50 ${styles} ${className}`}
+      className={`rounded-md px-4 py-2 text-sm font-medium transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] disabled:opacity-50 ${styles} ${className}`}
       {...props}
     />
   );
