@@ -4,20 +4,28 @@ import { motion, useReducedMotion } from "framer-motion";
 import StampBadge from "./StampBadge";
 import { DEMO_ENTRIES } from "@/lib/demo";
 
-// Visual hero: tumpukan entri buku kerja, distempel berurutan.
-// Ini bagian dari SATU sequence terorkestrasi di halaman.
+// Visual hero: tumpukan entri buku kerja — masuk berurutan, distempel satu per satu,
+// lalu mengambang halus. Tiap kartu merespons hover.
 export default function PassbookStack() {
   const reduce = useReducedMotion();
   return (
-    <div className="relative mx-auto w-full max-w-md">
+    <motion.div
+      className="relative mx-auto w-full max-w-md"
+      animate={reduce ? {} : { y: [0, -6, 0] }}
+      transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 2.2 }}
+    >
       {DEMO_ENTRIES.map((e, i) => (
         <motion.div
           key={e.code}
-          initial={reduce ? {} : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={reduce ? {} : { opacity: 0, y: 12, rotate: 0 }}
+          animate={{
+            opacity: 1,
+            y: 0,
+            rotate: i === 1 ? 0.6 : i === 2 ? -0.5 : 0,
+          }}
+          whileHover={reduce ? {} : { y: -3, rotate: 0, scale: 1.01 }}
           transition={{ duration: 0.3, delay: 0.3 + i * 0.15, ease: "easeOut" }}
           className="serrated-left relative mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-r-lg border border-ink/15 bg-white py-4 pl-8 pr-4 shadow-[0_1px_0_rgba(28,43,58,0.06)]"
-          style={{ rotate: i === 1 ? "0.6deg" : i === 2 ? "-0.5deg" : "0deg" }}
         >
           <div className="min-w-0 flex-1">
             <p className="font-mono text-xs text-ink/60">
@@ -33,6 +41,6 @@ export default function PassbookStack() {
       <p className="mt-2 text-center font-mono text-xs text-ink/50">
         Buku Kerja · 3 dari 34 entri
       </p>
-    </div>
+    </motion.div>
   );
 }

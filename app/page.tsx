@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import Marquee from "@/components/Marquee";
 import Reveal from "@/components/Reveal";
+import StampOnView from "@/components/StampOnView";
 import { Card } from "@/components/ui";
 import { TESTIMONI } from "@/lib/demo";
 
@@ -22,25 +23,28 @@ export default function LandingPage() {
               Tiga langkah menuju jejak kerja yang sah
             </h2>
           </Reveal>
-          <Reveal className="mt-8 grid gap-4 md:grid-cols-3" delay={0.1}>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
             {[
               ["01", "Sepakati kerja", "Pemberi kerja memasang lowongan yang lolos Kalkulator Upah Wajar. Pekerja melamar, kedua pihak menyepakati upah dan durasi."],
               ["02", "Kesepakatan tercatat", "Setiap kesepakatan mendapat kode unik JAG-2026-XXXXXX yang tersimpan permanen — bukti kerja yang tidak bisa hilang."],
               ["03", "Distempel selesai", "Pekerjaan selesai distempel sah di buku kerja, lengkap dengan penilaian dua arah. Jejak kerja Anda tumbuh setiap hari."],
-            ].map(([no, judul, isi]) => (
-              <Card key={no} className="transition-transform duration-150 hover:-translate-y-0.5">
-                <p className="font-mono text-sm text-stamp-blue">{no}</p>
-                <h3 className="mt-1 font-display text-xl font-semibold">{judul}</h3>
-                <p className="mt-2 text-sm text-ink/70">{isi}</p>
-              </Card>
+            ].map(([no, judul, isi], i) => (
+              <Reveal key={no} delay={i * 0.1}>
+                <Card className="h-full transition-transform duration-150 hover:-translate-y-1">
+                  <p className="font-mono text-sm text-stamp-blue">{no}</p>
+                  <h3 className="mt-1 font-display text-xl font-semibold">{judul}</h3>
+                  <p className="mt-2 text-sm text-ink/70">{isi}</p>
+                </Card>
+              </Reveal>
             ))}
-          </Reveal>
+          </div>
         </section>
 
         {/* Dua audiens — split ala job board */}
         <section id="pemberi-kerja" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-20">
-          <Reveal className="grid gap-4 md:grid-cols-2">
-            <div className="rounded-lg bg-ink p-8 text-paper md:p-10">
+          <div className="grid gap-4 md:grid-cols-2">
+            <Reveal>
+            <div className="h-full rounded-lg bg-ink p-8 text-paper md:p-10">
               <p className="font-mono text-sm tracking-widest text-upah-gold">UNTUK PEKERJA</p>
               <h3 className="mt-3 font-display text-2xl font-semibold md:text-3xl">
                 CV Anda adalah kerja Anda
@@ -57,7 +61,9 @@ export default function LandingPage() {
                 Daftar sebagai Pekerja
               </Link>
             </div>
-            <div className="rounded-lg border border-ink/15 bg-white p-8 md:p-10">
+            </Reveal>
+            <Reveal delay={0.12}>
+            <div className="h-full rounded-lg border border-ink/15 bg-white p-8 md:p-10">
               <p className="font-mono text-sm tracking-widest text-stamp-blue">UNTUK PEMBERI KERJA</p>
               <h3 className="mt-3 font-display text-2xl font-semibold md:text-3xl">
                 Rekrut dengan bukti, bukan tebakan
@@ -74,7 +80,8 @@ export default function LandingPage() {
                 Pasang Lowongan
               </Link>
             </div>
-          </Reveal>
+            </Reveal>
+          </div>
         </section>
 
         {/* Testimoni */}
@@ -86,23 +93,22 @@ export default function LandingPage() {
                 Dipercaya dua sisi
               </h2>
             </Reveal>
-            <Reveal className="mt-8 grid gap-4 md:grid-cols-3" delay={0.1}>
-              {TESTIMONI.map((t) => (
-                <figure
-                  key={t.name}
-                  className="flex flex-col justify-between rounded-lg border border-ink/15 bg-paper p-6 transition-transform duration-150 hover:-translate-y-0.5"
-                >
-                  <blockquote className="text-sm leading-relaxed">“{t.quote}”</blockquote>
-                  <figcaption className="mt-5 border-t border-dashed border-ink/20 pt-4">
-                    <p className="font-mono text-upah-gold" aria-label="nilai 5 dari 5">
-                      ★★★★★
-                    </p>
-                    <p className="mt-1 font-display font-semibold">{t.name}</p>
-                    <p className="text-xs text-ink/60">{t.role}</p>
-                  </figcaption>
-                </figure>
+            <div className="mt-8 grid gap-4 md:grid-cols-3">
+              {TESTIMONI.map((t, i) => (
+                <Reveal key={t.name} delay={i * 0.1}>
+                  <figure className="flex h-full flex-col justify-between rounded-lg border border-ink/15 bg-paper p-6 transition-transform duration-150 hover:-translate-y-1">
+                    <blockquote className="text-sm leading-relaxed">“{t.quote}”</blockquote>
+                    <figcaption className="mt-5 border-t border-dashed border-ink/20 pt-4">
+                      <p className="font-mono text-upah-gold" aria-label="nilai 5 dari 5">
+                        ★★★★★
+                      </p>
+                      <p className="mt-1 font-display font-semibold">{t.name}</p>
+                      <p className="text-xs text-ink/60">{t.role}</p>
+                    </figcaption>
+                  </figure>
+                </Reveal>
               ))}
-            </Reveal>
+            </div>
           </div>
         </section>
 
@@ -110,9 +116,7 @@ export default function LandingPage() {
         <section className="bg-ink">
           <div className="mx-auto max-w-6xl px-4 py-20 text-center">
             <Reveal>
-              <span className="inline-block -rotate-6 border-[3px] border-double border-stamp-red px-3 py-1 font-display text-xs font-bold tracking-widest text-stamp-red">
-                TERCATAT · SAH
-              </span>
+              <StampOnView label="TERCATAT · SAH" className="border-stamp-red text-stamp-red" />
               <h2 className="mx-auto mt-5 max-w-2xl font-display text-3xl font-bold text-paper md:text-5xl">
                 Mulai catat kerja Anda hari ini.
               </h2>
