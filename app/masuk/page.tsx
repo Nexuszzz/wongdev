@@ -17,6 +17,19 @@ export default function MasukPage() {
             <Field label="Kata sandi">
               <Input name="password" type="password" autoComplete="current-password" required />
             </Field>
+            <fieldset>
+              <legend className="text-sm font-medium">Masuk sebagai</legend>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                <label className="cursor-pointer rounded-md border border-ink/25 p-3 text-sm has-[:checked]:border-stamp-blue has-[:checked]:bg-blue-50">
+                  <input type="radio" name="role" value="worker" defaultChecked className="mr-2" />
+                  Pekerja
+                </label>
+                <label className="cursor-pointer rounded-md border border-ink/25 p-3 text-sm has-[:checked]:border-stamp-blue has-[:checked]:bg-blue-50">
+                  <input type="radio" name="role" value="employer" className="mr-2" />
+                  Pemberi Kerja
+                </label>
+              </div>
+            </fieldset>
             <Button type="submit" className="w-full">
               Masuk
             </Button>

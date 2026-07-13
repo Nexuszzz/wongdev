@@ -3,7 +3,12 @@ import { profilDemo } from "@/app/demo-actions";
 import { Button, Card, Field, Input, Select } from "@/components/ui";
 import { KATEGORI } from "@/lib/wage";
 
-export default function OnboardingPage() {
+export default function OnboardingPage({
+  searchParams,
+}: {
+  searchParams: { role?: string };
+}) {
+  const role = searchParams.role === "employer" ? "employer" : "worker";
   return (
     <>
       <Header />
@@ -19,7 +24,7 @@ export default function OnboardingPage() {
               <Input name="phone" type="tel" />
             </Field>
             <Field label="Peran">
-              <Select name="role" defaultValue="worker" required>
+              <Select name="role" defaultValue={role} required>
                 <option value="worker">Pekerja</option>
                 <option value="employer">Pemberi Kerja</option>
               </Select>
