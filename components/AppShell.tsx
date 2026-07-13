@@ -37,7 +37,7 @@ const NAV: Record<string, { href: string; label: string; d: string }[]> = {
     { href: "/pekerja", label: "Beranda", d: D.rumah },
     { href: "/pekerja/lamaran", label: "Lamaran", d: D.koper },
     { href: "/pesan", label: "Pesan", d: D.chat },
-    { href: "/kesepakatan/demo?status=selesai", label: "Buku Kerja", d: D.buku },
+    { href: "/pekerja/buku-kerja", label: "Buku Kerja", d: D.buku },
     { href: "/pengaturan", label: "Pengaturan", d: D.gear },
   ],
   pemberi: [

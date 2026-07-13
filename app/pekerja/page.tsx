@@ -102,7 +102,7 @@ export default function PekerjaPage() {
                 <div className="flex items-center justify-between">
                   <h2 className="font-display font-semibold">Buku Kerja</h2>
                   <Link
-                    href="/kesepakatan/demo?status=selesai"
+                    href="/pekerja/buku-kerja"
                     className="font-mono text-xs text-stamp-blue hover:underline"
                   >
                     Lihat semua →
