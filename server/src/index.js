@@ -1,3 +1,4 @@
+import "dotenv/config"; // muat server/.env sebelum modul lain membaca process.env
 import express from "express";
 import cors from "cors";
 import authRoutes from "./routes/auth.js";
@@ -11,7 +12,13 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.get("/api/health", (_req, res) => res.json({ ok: true, service: "jaga-server" }));
+app.get("/api/health", (_req, res) =>
+  res.json({
+    ok: true,
+    service: "jaga-server",
+    google_oauth: Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET),
+  })
+);
 
 app.use("/api/auth/google", googleRoutes);
 app.use("/api/auth", authRoutes);
