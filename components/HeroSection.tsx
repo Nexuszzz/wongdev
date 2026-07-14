@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import CountUp from "./CountUp";
+import HeroVideo from "./HeroVideo";
 import PassbookStack from "./PassbookStack";
 
 const AKTIVITAS = [
@@ -56,8 +57,14 @@ export default function HeroSection() {
     : { initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 } };
 
   return (
-    <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 md:grid-cols-2 md:py-24">
-      <div>
+    <section className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 md:py-24 lg:grid-cols-12 lg:gap-8">
+      {/* Kolom kiri — panel video animasi (tampil setelah teks di layar kecil) */}
+      <div className="order-2 lg:order-1 lg:col-span-4">
+        <HeroVideo />
+      </div>
+
+      {/* Kolom tengah — pesan utama */}
+      <div className="order-1 lg:order-2 lg:col-span-5">
         <motion.p
           {...rise}
           transition={{ duration: 0.3, ease: "easeOut" }}
@@ -65,7 +72,7 @@ export default function HeroSection() {
         >
           BUKU KERJA DIGITAL PEKERJA INFORMAL
         </motion.p>
-        <h1 className="mt-4 font-display text-4xl font-bold leading-[1.08] md:text-6xl">
+        <h1 className="mt-4 text-balance font-display text-4xl font-bold leading-[1.08] md:text-6xl lg:text-5xl xl:text-[3.4rem]">
           {KATA.map((k, i) => (
             <motion.span
               key={i}
@@ -133,7 +140,10 @@ export default function HeroSection() {
         </motion.div>
       </div>
 
-      <PassbookStack />
+      {/* Kolom kanan — tumpukan buku kerja */}
+      <div className="order-3 lg:col-span-3">
+        <PassbookStack />
+      </div>
     </section>
   );
 }
