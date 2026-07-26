@@ -3,9 +3,10 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { daftarDemo } from "@/app/demo-actions";
-import { EyeToggle, GoogleIcon } from "./LoginView";
-import { Button, Input } from "./ui";
+import { signUp } from "@/app/actions";
+import GoogleSignInButton from "./GoogleSignInButton";
+import { EyeToggle } from "./LoginView";
+import { Button, Input, Note } from "./ui";
 
 const MANFAAT = [
   "Gratis selamanya untuk pekerja",
@@ -24,7 +25,7 @@ function kekuatan(pw: string) {
   return { label: "Kuat", persen: 100, warna: "var(--stamp-blue)" };
 }
 
-export default function SignupView() {
+export default function SignupView({ error }: { error?: string }) {
   const reduce = useReducedMotion();
   const [role, setRole] = useState("worker");
   const [pw, setPw] = useState("");
@@ -118,15 +119,14 @@ export default function SignupView() {
               Satu menit mendaftar, jejak kerja tercatat selamanya.
             </motion.p>
 
+            {error && (
+              <div className="mt-4">
+                <Note message={error} tone="error" />
+              </div>
+            )}
+
             <motion.div {...item(2)} className="mt-7">
-              {/* OAuth sungguhan: role yang dipilih ikut terkirim sebagai state */}
-              <a
-                href={`${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000"}/api/auth/google?role=${role}`}
-                className="flex w-full items-center justify-center gap-3 rounded-md border border-ink/20 bg-white px-4 py-2.5 text-sm font-medium transition-all duration-150 hover:-translate-y-0.5 hover:border-ink/40 active:translate-y-0 active:scale-[0.98]"
-              >
-                <GoogleIcon />
-                Lanjutkan dengan Google
-              </a>
+              <GoogleSignInButton role={role} label="Daftar dengan Google" />
             </motion.div>
 
             <motion.div {...item(3)} className="my-6 flex items-center gap-3">
@@ -135,7 +135,7 @@ export default function SignupView() {
               <span className="h-px flex-1 bg-ink/10" />
             </motion.div>
 
-            <motion.form {...item(4)} action={daftarDemo} className="space-y-4">
+            <motion.form {...item(4)} action={signUp} className="space-y-4">
               <input type="hidden" name="role" value={role} />
 
               {/* Kartu pilihan peran */}

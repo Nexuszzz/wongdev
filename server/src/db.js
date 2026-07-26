@@ -1,7 +1,17 @@
 import Database from "better-sqlite3";
 import { randomUUID } from "crypto";
+import path from "path";
+import { fileURLToPath } from "url";
 
-export const db = new Database(process.env.DB_PATH ?? "jaga.db");
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const defaultDb = path.join(__dirname, "..", "jaga.db");
+const dbPath = process.env.DB_PATH
+  ? path.isAbsolute(process.env.DB_PATH)
+    ? process.env.DB_PATH
+    : path.join(__dirname, "..", process.env.DB_PATH)
+  : defaultDb;
+
+export const db = new Database(dbPath);
 db.pragma("journal_mode = WAL");
 db.pragma("foreign_keys = ON");
 
@@ -106,13 +116,45 @@ CREATE TABLE IF NOT EXISTS reports (
   reason TEXT NOT NULL,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+CREATE TABLE IF NOT EXISTS saved_jobs (
+  user_id TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
+  job_id TEXT NOT NULL REFERENCES jobs(id) ON DELETE CASCADE,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (user_id, job_id)
+);
+
+CREATE TABLE IF NOT EXISTS notifications (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
+  type TEXT NOT NULL,
+  title TEXT NOT NULL,
+  body TEXT,
+  link TEXT,
+  read_at TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS password_resets (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  token TEXT NOT NULL UNIQUE,
+  expires_at TEXT NOT NULL,
+  used_at TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
 `);
 
-// Kolom untuk akun Google OAuth (aman dijalankan berulang)
-try {
-  db.exec("ALTER TABLE users ADD COLUMN google_sub TEXT");
-} catch {
-  /* kolom sudah ada */
+function addColumn(sql) {
+  try {
+    db.exec(sql);
+  } catch {
+    /* kolom sudah ada */
+  }
 }
+
+addColumn("ALTER TABLE users ADD COLUMN google_sub TEXT");
+addColumn("ALTER TABLE profiles ADD COLUMN location_text TEXT");
+addColumn("ALTER TABLE jobs ADD COLUMN location_text TEXT");
 
 export const uuid = () => randomUUID();

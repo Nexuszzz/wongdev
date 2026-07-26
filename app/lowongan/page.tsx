@@ -2,22 +2,21 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
 import { Button, Card, Input, Select } from "@/components/ui";
-import { DEMO_JOBS } from "@/lib/demo";
+import { apiFetch, type Job } from "@/lib/api";
 import { rupiah } from "@/lib/format";
 import { KATEGORI } from "@/lib/wage";
 
-// Mode demo frontend: daftar lowongan dari data contoh, tanpa backend.
-export default function LowonganPage({
+export default async function LowonganPage({
   searchParams,
 }: {
   searchParams: { kategori?: string; upah_min?: string };
 }) {
-  const upahMin = parseInt(searchParams.upah_min ?? "", 10);
-  const jobs = DEMO_JOBS.filter(
-    (j) =>
-      (!searchParams.kategori || j.category === searchParams.kategori) &&
-      (isNaN(upahMin) || j.wage >= upahMin)
-  );
+  const qs = new URLSearchParams();
+  if (searchParams.kategori) qs.set("kategori", searchParams.kategori);
+  if (searchParams.upah_min) qs.set("upah_min", searchParams.upah_min);
+  const path = `/api/jobs${qs.toString() ? `?${qs}` : ""}`;
+  const res = await apiFetch<Job[]>(path);
+  const jobs = res.ok ? res.data : [];
 
   return (
     <>
@@ -28,6 +27,11 @@ export default function LowonganPage({
         <p className="mt-2 text-ink/70">
           Semua lowongan sudah lolos Kalkulator Upah Wajar — tidak ada upah di bawah standar.
         </p>
+        {!res.ok && (
+          <p className="mt-4 text-sm text-alert" role="alert">
+            {res.error}
+          </p>
+        )}
 
         <form method="GET" className="mt-6 flex flex-wrap items-end gap-3">
           <label className="block">
@@ -66,13 +70,14 @@ export default function LowonganPage({
               <div className="min-w-0">
                 <p className="font-display text-lg font-semibold">{j.title}</p>
                 <p className="mt-0.5 text-sm text-ink/70">
-                  {KATEGORI[j.category]?.label ?? j.category} · {j.employer} · {j.location}
+                  {KATEGORI[j.category]?.label ?? j.category}
+                  {j.employer_name ? ` · ${j.employer_name}` : ""}
+                  {j.location_text ? ` · ${j.location_text}` : ""}
                 </p>
-                <p className="mt-1 font-mono text-xs text-ink/50">{j.postedAt}</p>
               </div>
               <div className="flex items-center gap-4">
                 <p className="font-mono text-lg font-bold text-upah-gold">
-                  {rupiah(j.wage)}/hari
+                  {rupiah(j.wage_offered)}/hari
                 </p>
                 <Link
                   href={`/lowongan/${j.id}`}
@@ -85,8 +90,9 @@ export default function LowonganPage({
           ))}
           {!jobs.length && (
             <Card>
-              Tidak ada lowongan yang cocok dengan filter ini. Longgarkan filter untuk melihat
-              lebih banyak pilihan.
+              {res.ok
+                ? "Belum ada lowongan. Pemberi kerja bisa memasang lowongan setelah mendaftar."
+                : "Gagal memuat lowongan. Pastikan server backend berjalan."}
             </Card>
           )}
         </Reveal>

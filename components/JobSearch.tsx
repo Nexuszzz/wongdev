@@ -1,36 +1,66 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useTransition } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { DEMO_JOBS } from "@/lib/demo";
+import { hapusSimpanan, simpanLowongan } from "@/app/actions";
 import { rupiah } from "@/lib/format";
 import { KATEGORI } from "@/lib/wage";
 
-// Pencarian kerja live: ketik -> hasil tersaring seketika dengan layout animation.
-export default function JobSearch() {
+export type JobSearchItem = {
+  id: string;
+  title: string;
+  category: string;
+  employer_name?: string;
+  location_text?: string | null;
+  wage_offered: number;
+  created_at?: string;
+};
+
+export default function JobSearch({
+  jobs: initial,
+  savedIds = [],
+}: {
+  jobs: JobSearchItem[];
+  savedIds?: string[];
+}) {
   const reduce = useReducedMotion();
   const [q, setQ] = useState("");
   const [kat, setKat] = useState("");
-  const [disimpan, setDisimpan] = useState<string[]>([]);
+  const [disimpan, setDisimpan] = useState<string[]>(savedIds);
+  const [pending, startTransition] = useTransition();
+  const [err, setErr] = useState("");
 
   const jobs = useMemo(
     () =>
-      DEMO_JOBS.filter(
+      initial.filter(
         (j) =>
           (!kat || j.category === kat) &&
           (q.trim() === "" ||
-            `${j.title} ${j.employer} ${j.location}`.toLowerCase().includes(q.toLowerCase()))
+            `${j.title} ${j.employer_name ?? ""} ${j.location_text ?? ""}`
+              .toLowerCase()
+              .includes(q.toLowerCase()))
       ),
-    [q, kat]
+    [initial, q, kat]
   );
 
-  const toggleSimpan = (id: string) =>
-    setDisimpan((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
+  const toggleSimpan = (id: string) => {
+    const was = disimpan.includes(id);
+    setDisimpan((s) => (was ? s.filter((x) => x !== id) : [...s, id]));
+    setErr("");
+    startTransition(async () => {
+      try {
+        if (was) await hapusSimpanan(id);
+        else await simpanLowongan(id);
+      } catch (e) {
+        setDisimpan((s) => (was ? [...s, id] : s.filter((x) => x !== id)));
+        setErr((e as Error).message);
+      }
+    });
+  };
 
   return (
     <div>
-      {/* Pencarian */}
       <div className="relative">
         <svg
           aria-hidden="true"
@@ -51,7 +81,6 @@ export default function JobSearch() {
         />
       </div>
 
-      {/* Chip kategori */}
       <div className="mt-4 flex flex-wrap gap-2">
         <button
           type="button"
@@ -76,62 +105,61 @@ export default function JobSearch() {
         ))}
       </div>
 
-      {/* Hasil */}
-      <p className="mt-5 font-mono text-xs text-ink/50">{jobs.length} lowongan ditemukan</p>
+      <p className="mt-5 font-mono text-xs text-ink/50">
+        {jobs.length} lowongan ditemukan{pending ? " · menyimpan…" : ""}
+      </p>
+      {err && (
+        <p className="mt-1 text-xs text-alert" role="alert">
+          {err}
+        </p>
+      )}
+
       <motion.ul layout={!reduce} className="mt-3 space-y-3">
         <AnimatePresence mode="popLayout" initial={false}>
           {jobs.map((j) => (
             <motion.li
               layout={!reduce}
               key={j.id}
-              initial={reduce ? {} : { opacity: 0, y: 8 }}
+              initial={reduce ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={reduce ? {} : { opacity: 0, scale: 0.97 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
-              className="group flex flex-wrap items-center gap-4 rounded-lg border border-ink/15 bg-white p-4 transition-all duration-150 hover:-translate-y-0.5 hover:border-stamp-blue/40 hover:shadow-[0_4px_16px_rgba(27,63,115,0.08)]"
+              exit={reduce ? {} : { opacity: 0, scale: 0.98 }}
+              className="card-elev flex flex-wrap items-center gap-4 p-4"
             >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-ink font-display text-lg font-bold text-paper">
-                {j.employer.charAt(0)}
-              </div>
               <div className="min-w-0 flex-1">
-                <p className="font-display font-semibold group-hover:text-stamp-blue">{j.title}</p>
+                <Link
+                  href={`/lowongan/${j.id}`}
+                  className="font-display text-lg font-semibold hover:text-stamp-blue hover:underline"
+                >
+                  {j.title}
+                </Link>
                 <p className="mt-0.5 text-sm text-ink/70">
-                  {j.employer} · {j.location}
+                  {KATEGORI[j.category]?.label ?? j.category}
+                  {j.employer_name ? ` · ${j.employer_name}` : ""}
+                  {j.location_text ? ` · ${j.location_text}` : ""}
                 </p>
-                <div className="mt-1.5 flex flex-wrap items-center gap-2">
-                  <span className="rounded-full border border-ink/15 px-2 py-0.5 font-mono text-[11px] text-ink/60">
-                    {KATEGORI[j.category]?.label ?? j.category}
-                  </span>
-                  <span className="rounded-full border border-upah-gold/50 px-2 py-0.5 font-mono text-[11px] text-upah-gold">
-                    Upah Wajar ✓
-                  </span>
-                  <span className="font-mono text-[11px] text-ink/40">{j.postedAt}</span>
-                </div>
               </div>
               <div className="flex items-center gap-3">
-                <p className="whitespace-nowrap font-mono text-lg font-bold text-upah-gold">
-                  {rupiah(j.wage)}
+                <p className="font-mono text-lg font-bold text-upah-gold">
+                  {rupiah(j.wage_offered)}
                   <span className="text-xs font-normal text-ink/50">/hari</span>
                 </p>
                 <button
                   type="button"
                   onClick={() => toggleSimpan(j.id)}
-                  aria-pressed={disimpan.includes(j.id)}
-                  aria-label={disimpan.includes(j.id) ? "Hapus dari simpanan" : "Simpan lowongan"}
-                  className={`text-xl transition-transform duration-150 hover:-translate-y-0.5 ${
-                    disimpan.includes(j.id) ? "text-upah-gold" : "text-ink/30"
+                  aria-label={disimpan.includes(j.id) ? "Hapus dari tersimpan" : "Simpan lowongan"}
+                  className={`rounded-md border px-2 py-1.5 text-xs ${
+                    disimpan.includes(j.id)
+                      ? "border-stamp-blue bg-stamp-blue/10 text-stamp-blue"
+                      : "border-ink/20 text-ink/50"
                   }`}
                 >
-                  {disimpan.includes(j.id) ? "\u2605" : "\u2606"}
+                  {disimpan.includes(j.id) ? "★" : "☆"}
                 </button>
                 <Link
                   href={`/lowongan/${j.id}`}
-                  className="press rounded-md bg-stamp-blue px-4 py-2 text-sm font-medium text-white transition-transform duration-150 hover:-translate-y-0.5"
+                  className="rounded-md bg-stamp-blue px-3 py-2 text-sm font-medium text-white"
                 >
-                  Lamar{" "}
-                  <span className="inline-block transition-transform duration-150 group-hover:translate-x-0.5">
-                    →
-                  </span>
+                  Lihat
                 </Link>
               </div>
             </motion.li>
@@ -140,10 +168,10 @@ export default function JobSearch() {
       </motion.ul>
 
       {!jobs.length && (
-        <div className="mt-3 rounded-lg border border-dashed border-ink/25 bg-white p-8 text-center">
-          <p className="font-display font-semibold">Tidak ada yang cocok</p>
+        <div className="mt-4 rounded-lg border border-dashed border-ink/25 bg-white p-8 text-center">
+          <p className="font-display font-semibold">Belum ada lowongan yang cocok</p>
           <p className="mt-1 text-sm text-ink/60">
-            Ubah kata kunci atau pilih kategori lain untuk melihat lebih banyak lowongan.
+            Coba longgarkan filter, atau cek lagi nanti setelah pemberi kerja memasang lowongan.
           </p>
         </div>
       )}

@@ -1,28 +1,44 @@
+import { redirect } from "next/navigation";
 import AppShell from "@/components/AppShell";
 import BackButton from "@/components/BackButton";
 import Reveal from "@/components/Reveal";
-import { terbitkanDemo } from "@/app/demo-actions";
-import { Button, Card, Field, Input, Select, Textarea } from "@/components/ui";
+import { terbitkanLowongan } from "@/app/actions";
+import { Button, Card, Field, Input, Note, Select, Textarea } from "@/components/ui";
+import { getMe, inisialDariNama } from "@/lib/api";
 import { rupiah } from "@/lib/format";
 import { KATEGORI } from "@/lib/wage";
 
 export const metadata = { title: "Pasang Lowongan — JAGA" };
 
-export default function LowonganBaruPage() {
+export default async function LowonganBaruPage({
+  searchParams,
+}: {
+  searchParams: { error?: string };
+}) {
+  const me = await getMe();
+  if (!me) redirect("/masuk");
+  if (me.role !== "employer") redirect("/pekerja");
+
+  const nama = me.full_name ?? "Pemberi Kerja";
+
   return (
-    <AppShell peran="pemberi">
+    <AppShell
+      peran="pemberi"
+      profil={{ inisial: inisialDariNama(nama), nama, sub: "Pasang lowongan" }}
+    >
       <div className="mx-auto max-w-2xl px-4 py-8 lg:px-8">
         <BackButton fallback="/pemberi" label="Kembali ke Beranda" />
         <Reveal>
           <h1 className="mt-4 font-display text-3xl font-bold">Pasang Lowongan</h1>
           <p className="mt-1 text-sm text-ink/70">
-            Upah diperiksa Kalkulator Upah Wajar sebelum lowongan terbit.
+            Upah diperiksa Kalkulator Upah Wajar di server sebelum lowongan terbit.
           </p>
         </Reveal>
+        <Note message={searchParams.error} />
 
         <Reveal delay={0.08}>
           <Card className="mt-6">
-            <form action={terbitkanDemo} className="space-y-4">
+            <form action={terbitkanLowongan} className="space-y-4">
               <Field label="Judul pekerjaan">
                 <Input name="title" placeholder="Contoh: Bersih-bersih rumah 2 lantai" required />
               </Field>
@@ -33,10 +49,13 @@ export default function LowonganBaruPage() {
                   </option>
                   {Object.entries(KATEGORI).map(([key, k]) => (
                     <option key={key} value={key}>
-                      {k.label}
+                      {k.label} — min {rupiah(k.hariMin)}/hari
                     </option>
                   ))}
                 </Select>
+              </Field>
+              <Field label="Lokasi">
+                <Input name="location_text" placeholder="Contoh: Coblong, Bandung" />
               </Field>
               <Field label="Deskripsi pekerjaan">
                 <Textarea

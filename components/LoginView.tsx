@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { masukDemo } from "@/app/demo-actions";
+import { signIn } from "@/app/actions";
+import GoogleSignInButton from "./GoogleSignInButton";
 import StampBadge from "./StampBadge";
 import { Button, Input } from "./ui";
 
@@ -75,8 +76,6 @@ export function RoleSwitch({
     </div>
   );
 }
-
-const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
 
 export default function LoginView({ error }: { error?: string }) {
   const reduce = useReducedMotion();
@@ -164,15 +163,9 @@ export default function LoginView({ error }: { error?: string }) {
               </p>
             )}
 
-            <motion.div {...item(2)} className="mt-7">
-              {/* OAuth sungguhan: diarahkan ke consent Google via backend Express */}
-              <a
-                href={`${API}/api/auth/google?role=${role}`}
-                className="flex w-full items-center justify-center gap-3 rounded-md border border-ink/20 bg-white px-4 py-2.5 text-sm font-medium transition-all duration-150 hover:-translate-y-0.5 hover:border-ink/40 active:translate-y-0 active:scale-[0.98]"
-              >
-                <GoogleIcon />
-                Lanjutkan dengan Google
-              </a>
+            <motion.div {...item(2)} className="mt-7 space-y-3">
+              <RoleSwitch role={role} onChange={setRole} />
+              <GoogleSignInButton role={role} />
             </motion.div>
 
             <motion.div {...item(3)} className="my-6 flex items-center gap-3">
@@ -181,9 +174,7 @@ export default function LoginView({ error }: { error?: string }) {
               <span className="h-px flex-1 bg-ink/10" />
             </motion.div>
 
-            <motion.form {...item(4)} action={masukDemo} className="space-y-4">
-              <input type="hidden" name="role" value={role} />
-              <RoleSwitch role={role} onChange={setRole} />
+            <motion.form {...item(4)} action={signIn} className="space-y-4">
               <label className="block">
                 <span className="mb-1 block text-sm font-medium">Email</span>
                 <Input name="email" type="email" autoComplete="email" placeholder="nama@email.com" required className="py-2.5" />
@@ -206,7 +197,7 @@ export default function LoginView({ error }: { error?: string }) {
                   <input type="checkbox" name="ingat" className="h-4 w-4 accent-[#1B3F73]" />
                   Ingat saya
                 </label>
-                <Link href="/masuk" className="nav-link font-medium text-stamp-blue">
+                <Link href="/lupa-password" className="nav-link font-medium text-stamp-blue">
                   Lupa kata sandi?
                 </Link>
               </div>

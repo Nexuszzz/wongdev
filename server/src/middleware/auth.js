@@ -19,3 +19,17 @@ export function requireAuth(req, res, next) {
     res.status(401).json({ error: "Sesi tidak valid atau kedaluwarsa. Masuk ulang." });
   }
 }
+
+// Auth opsional: set req.userId jika token valid, lanjut tanpa error jika tidak.
+export function optionalAuth(req, _res, next) {
+  const h = req.headers.authorization ?? "";
+  const token = h.startsWith("Bearer ") ? h.slice(7) : null;
+  if (token) {
+    try {
+      req.userId = jwt.verify(token, SECRET).sub;
+    } catch {
+      req.userId = undefined;
+    }
+  }
+  next();
+}

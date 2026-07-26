@@ -4,20 +4,12 @@ Catatan kerja yang sah untuk pekerja informal Indonesia. Setiap pekerjaan selesa
 
 ## Arsitektur
 
-- **Frontend**: Next.js 14 (App Router) + Tailwind CSS + Framer Motion — saat ini berjalan dalam **mode demo penuh** (tanpa backend) untuk presentasi.
-- **Backend**: Express.js + SQLite (better-sqlite3) + JWT di folder `server/` — REST API lengkap dengan pemeriksaan kepemilikan di setiap route (pengganti RLS).
-- Lapisan integrasi tersedia di `app/actions.ts` (server actions yang memanggil API Express) — tinggal menyambungkan halaman ketika demo mode ingin diganti data sungguhan.
+- **Frontend**: Next.js 14 (App Router) + Tailwind CSS + Framer Motion — UI terhubung ke backend lewat `app/actions.ts` + `lib/api.ts` (cookie JWT `jaga_token`).
+- **Backend**: Express.js + SQLite (better-sqlite3) + JWT di folder `server/` — REST API lengkap dengan pemeriksaan kepemilikan di setiap route.
 
-## Menjalankan frontend (mode demo)
+## Menjalankan (wajib dua proses)
 
-```bash
-npm install
-npm run dev
-```
-
-Buka http://localhost:3000 — seluruh alur bisa diklik tanpa backend.
-
-## Menjalankan backend (Express)
+**Terminal 1 — backend**
 
 ```bash
 cd server
@@ -25,10 +17,19 @@ npm install
 npm run dev
 ```
 
-API berjalan di http://localhost:4000 (cek `GET /api/health`). Database SQLite (`jaga.db`) dibuat otomatis beserta seluruh tabel saat pertama dijalankan.
+API: http://localhost:4000 — cek `GET /api/health` (`google_oauth: true` jika kredensial Google terisi).
 
-Variabel lingkungan backend (opsional): `PORT`, `JWT_SECRET`, `DB_PATH`.
-Variabel frontend untuk integrasi: `API_URL` (default `http://localhost:4000`).
+**Terminal 2 — frontend**
+
+```bash
+npm install
+npm run dev
+```
+
+Buka http://localhost:3000.
+
+Variabel frontend: `API_URL` / `NEXT_PUBLIC_API_URL` (default `http://localhost:4000`).  
+Variabel backend: lihat `server/.env.example` — salin ke `server/.env`.
 
 ## Ringkasan API
 
@@ -44,6 +45,10 @@ Variabel frontend untuk integrasi: `API_URL` (default `http://localhost:4000`).
 | POST | `/api/applications/:id/accept` · `/reject` | employer pemilik (accept membuat kesepakatan berkode `JAG-YYYY-XXXXXX`) |
 | GET/POST | `/api/agreements/:id` · `/complete` · `/ratings` | hanya dua pihak; rating hanya setelah `completed`, sekali per penilai |
 | GET/POST | `/api/conversations` · `/:id/messages` | hanya dua pihak |
+| GET | `/api/workers` · `/api/workers/:id` | publik (pekerja aktif + jejak) |
+| GET | `/api/jobs/mine` | employer |
+| GET | `/api/applications/incoming` | employer |
+| GET | `/api/agreements` | kedua peran (milik sendiri) |
 
 ## Keamanan & manajemen data
 
@@ -55,18 +60,25 @@ Variabel frontend untuk integrasi: `API_URL` (default `http://localhost:4000`).
 
 Tombol \"Lanjutkan dengan Google\" memakai Authorization Code Flow asli lewat backend Express.
 
-1. Buka [Google Cloud Console](https://console.cloud.google.com) → buat project → **APIs & Services → OAuth consent screen** (External, isi nama aplikasi).
-2. **Credentials → Create Credentials → OAuth client ID → Web application**:
-   - Authorized JavaScript origins: `http://localhost:3000`
-   - Authorized redirect URIs: `http://localhost:4000/api/auth/google/callback`
+1. Buka [Google Cloud Console](https://console.cloud.google.com) → **APIs & Services → OAuth consent screen** (External, isi nama aplikasi).
+2. **Credentials → Create Credentials → OAuth client ID → Web application** (bukan Desktop/Android):
+   - **Authorized JavaScript origins** (hapus example.com dulu):
+     ```
+     http://localhost:3000
+     ```
+   - **Authorized redirect URIs** (hapus example.com dulu):
+     ```
+     http://localhost:3000/auth/google/callback
+     ```
 3. Salin Client ID & Secret ke `server/.env`:
    ```
    GOOGLE_CLIENT_ID=xxxx.apps.googleusercontent.com
    GOOGLE_CLIENT_SECRET=xxxx
+   GOOGLE_REDIRECT_URI=http://localhost:3000/auth/google/callback
    ```
 4. Jalankan backend + frontend, klik tombol Google di `/masuk` atau `/daftar`.
 
-Alur: tombol → consent Google → callback Express menukar code jadi ID token → user dibuat/ditautkan di SQLite (kolom `google_sub`) → JWT JAGA diterbitkan → cookie sesi dipasang → diarahkan ke area sesuai peran.
+Alur: tombol → consent Google → callback Next.js (`/auth/google/callback`) → backend menukar code → JWT cookie → area sesuai peran.
 
 ## Catatan lingkup demo
 

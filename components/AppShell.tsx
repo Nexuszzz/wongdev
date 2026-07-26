@@ -4,6 +4,8 @@ import { ReactNode, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { signOut } from "@/app/actions";
+import NotificationBell from "./NotificationBell";
 import ThemeToggle from "./ThemeToggle";
 
 function Ikon({ d }: { d: string }) {
@@ -53,9 +55,9 @@ const NAV: Record<string, { href: string; label: string; d: string }[]> = {
   ],
 };
 
-const PROFIL: Record<string, { inisial: string; nama: string; sub: string }> = {
-  pekerja: { inisial: "AP", nama: "Andi Pratama", sub: "34 entri · ★ 4,9" },
-  pemberi: { inisial: "VD", nama: "Vila Dago Asri", sub: "8 kesepakatan selesai" },
+const PROFIL_DEFAULT: Record<string, { inisial: string; nama: string; sub: string }> = {
+  pekerja: { inisial: "?", nama: "Pekerja", sub: "Profil JAGA" },
+  pemberi: { inisial: "?", nama: "Pemberi Kerja", sub: "Profil JAGA" },
 };
 
 function ProfileMenu({
@@ -121,14 +123,16 @@ function ProfileMenu({
               Bantuan
             </Link>
             <div className="border-t border-ink/10" role="separator" />
-            <Link
-              role="menuitem"
-              href="/"
-              className="flex items-center gap-2.5 px-3 py-2.5 text-sm text-alert transition-colors hover:bg-orange-50"
-            >
-              <Ikon d={D.keluar} />
-              Keluar
-            </Link>
+            <form action={signOut}>
+              <button
+                type="submit"
+                role="menuitem"
+                className="flex w-full items-center gap-2.5 px-3 py-2.5 text-sm text-alert transition-colors hover:bg-orange-50"
+              >
+                <Ikon d={D.keluar} />
+                Keluar
+              </button>
+            </form>
           </motion.div>
         )}
       </AnimatePresence>
@@ -236,14 +240,16 @@ function MobileMenu({
               Bantuan
             </Link>
             <div className="border-t border-ink/10" role="separator" />
-            <Link
-              role="menuitem"
-              href="/"
-              className="flex items-center gap-2.5 px-3 py-2.5 text-sm text-alert transition-colors hover:bg-orange-50"
-            >
-              <Ikon d={D.keluar} />
-              Keluar
-            </Link>
+            <form action={signOut}>
+              <button
+                type="submit"
+                role="menuitem"
+                className="flex w-full items-center gap-2.5 px-3 py-2.5 text-sm text-alert transition-colors hover:bg-orange-50"
+              >
+                <Ikon d={D.keluar} />
+                Keluar
+              </button>
+            </form>
           </motion.div>
         )}
       </AnimatePresence>
@@ -255,13 +261,15 @@ function MobileMenu({
 export default function AppShell({
   peran,
   children,
+  profil: profilProp,
 }: {
   peran: "pekerja" | "pemberi";
   children: ReactNode;
+  profil?: { inisial: string; nama: string; sub: string };
 }) {
   const pathname = usePathname();
   const nav = NAV[peran];
-  const profil = PROFIL[peran];
+  const profil = profilProp ?? PROFIL_DEFAULT[peran];
   const aktif = (href: string) => pathname === href.split("?")[0];
 
   return (
@@ -278,7 +286,10 @@ export default function AppShell({
             </span>
             <span className="hidden lg:inline">JAGA</span>
           </Link>
-          <ThemeToggle className="hidden lg:flex" />
+          <div className="hidden items-center gap-1 lg:flex">
+            <NotificationBell />
+            <ThemeToggle />
+          </div>
         </div>
         <nav className="flex-1 space-y-1 px-2 pt-2 lg:px-3" aria-label="Navigasi utama">
           {nav.map((n) => (
@@ -317,7 +328,8 @@ export default function AppShell({
             </span>
             JAGA
           </Link>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1">
+            <NotificationBell />
             <ThemeToggle />
             <MobileMenu profil={profil} peran={peran} />
           </div>

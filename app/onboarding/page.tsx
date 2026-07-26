@@ -1,12 +1,12 @@
 import Header from "@/components/Header";
-import { profilDemo } from "@/app/demo-actions";
-import { Button, Card, Field, Input, Select } from "@/components/ui";
+import { simpanProfil } from "@/app/actions";
+import { Button, Card, Field, Input, Note, Select } from "@/components/ui";
 import { KATEGORI } from "@/lib/wage";
 
 export default function OnboardingPage({
   searchParams,
 }: {
-  searchParams: { role?: string };
+  searchParams: { role?: string; error?: string };
 }) {
   const role = searchParams.role === "employer" ? "employer" : "worker";
   return (
@@ -15,13 +15,17 @@ export default function OnboardingPage({
       <main className="mx-auto max-w-md px-4 py-10">
         <h1 className="font-display text-3xl font-bold">Lengkapi Profil</h1>
         <p className="mt-2 text-ink/70">Data ini tampil di buku kerja dan lowongan Anda.</p>
+        <Note message={searchParams.error} />
         <Card className="mt-6">
-          <form action={profilDemo} className="space-y-4">
+          <form action={simpanProfil} className="space-y-4">
             <Field label="Nama lengkap">
               <Input name="full_name" required />
             </Field>
             <Field label="Nomor HP (opsional)">
               <Input name="phone" type="tel" />
+            </Field>
+            <Field label="Lokasi (opsional)">
+              <Input name="location_text" placeholder="Contoh: Coblong, Bandung" />
             </Field>
             <Field label="Peran">
               <Select name="role" defaultValue={role} required>
